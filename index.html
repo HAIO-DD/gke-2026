@@ -233,7 +233,7 @@ select{font-size:12px;padding:4px 8px;border:0.5px solid #ccc;border-radius:8px;
     <div style="font-family:'VT323',monospace;font-size:13px;color:#5865f2;letter-spacing:1px">▸ JOIN DISCORD ◂</div>
   </a>
   <div style="width:1px;height:55px;background:#e8e8e8"></div>
-  <a href="https://claude.ai/artifact/6MBxsVKG1QCewvSrTE2kat" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;text-decoration:none;transition:transform .15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+  <a href="koffie.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;text-decoration:none;transition:transform .15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
     <div style="width:44px;height:44px;border-radius:12px;background:#ffdd00;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.12)">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="#fff"/>
@@ -1041,7 +1041,7 @@ document.getElementById('cf').onchange=e=>{fcat=e.target.value;applyFilters()};
   };
 });
 
-shuffled=RAW.map(buildQ);shuf(shuffled);
+filtered=RAW;shuffled=RAW.map(buildQ);shuf(shuffled);
 updateStats();render();
 
 
