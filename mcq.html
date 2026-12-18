@@ -135,7 +135,7 @@ html.dark .sbar{background:#33373f}
 </head>
 <body>
 
-<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Licht / donker" aria-label="Wissel tussen licht en donker">🌙</button>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@300;400;500;600&family=Caveat:wght@700&display=swap');
 #main-menu::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--rooster) 1px,transparent 1px),linear-gradient(90deg,var(--rooster) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
@@ -302,44 +302,95 @@ h1 small{font-weight:400;color:var(--t-999999);font-size:11px;margin-left:6px}
   var menu=new URL('./',location.href).href, van=document.referrer.split(/[?#]/)[0];
   if(van===menu||van===menu+'index.html')history.back(); else location.href='./';
 }</script>
+<style>
+:root{--q-ink:#111;--q-txt:#333;--q-soft:#5c5c5c;--q-line:#dcdcd8;--q-track:#e4e4e0;--q-card:#fff;--q-on:#111;--q-onfg:#fff;--q-onsub:#d4d4d4;--q-green:#1a6e42}
+html.dark{--q-ink:#e8eaee;--q-txt:#d0d4da;--q-soft:#a4aab3;--q-line:#3a3f48;--q-track:#2c3038;--q-card:#1e2128;--q-on:#e4e6eb;--q-onfg:#15171c;--q-onsub:#4b515b;--q-green:#7fd0a3}
+#app-content{font-family:Inter,system-ui,sans-serif;color:var(--q-ink)}
+#app-content button,#app-content select{font-family:inherit}
+.q-wrap{max-width:720px;margin:0 auto;padding:20px 24px 48px}
+.q-top{display:flex;align-items:center;gap:14px}
+.q-link{border:0;background:none;color:var(--q-green);font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;padding:0}
+.q-top #prog{flex:1;text-align:center;font-size:15px;color:var(--q-soft);font-variant-numeric:tabular-nums;margin:0}
+#fbtn{color:var(--q-ink)}
+#fbtn .dot{width:7px;height:7px;border-radius:50%;background:#4caf82;display:none}
+#fbtn.on .dot{display:block}
+.q-top .theme-toggle{position:static;flex:none}
+.q-bar{height:4px;border-radius:2px;background:var(--q-track);overflow:hidden;margin-top:6px}
+.q-bar .sf{border-radius:2px}
+.q-info{display:flex;flex-wrap:wrap;gap:2px 16px;justify-content:space-between;font-size:14px;line-height:1.5;color:var(--q-soft);margin-top:8px;min-height:21px}
+.q-panel{background:var(--q-card);border:1px solid var(--q-line);border-radius:16px;padding:24px;margin-top:16px;display:flex;flex-direction:column;gap:20px}
+.q-panel[hidden]{display:none}
+.q-lab{font-size:14px;font-weight:600;color:var(--q-txt);margin-bottom:8px;display:block}
+.q-chips{display:flex;flex-wrap:wrap;gap:8px}
+.q-chip{min-height:44px;padding:0 14px;border:1px solid var(--q-line);border-radius:10px;background:var(--q-card);color:var(--q-txt);font-size:15px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.q-chip span{font-size:13px;color:var(--q-soft);font-variant-numeric:tabular-nums}
+.q-chip[aria-pressed=true]{background:var(--q-on);border-color:var(--q-on);color:var(--q-onfg)}
+.q-chip[aria-pressed=true] span{color:var(--q-onsub)}
+.q-sels{display:flex;flex-wrap:wrap;gap:16px}
+.q-sels label{flex:1 1 180px;min-width:0}
+.q-sels select{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--q-line);border-radius:10px;background:var(--q-card);color:var(--q-ink);font-size:16px}
+.q-foot{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.q-main{min-height:48px;padding:0 24px;border:0;border-radius:12px;background:var(--q-on);color:var(--q-onfg);font-size:16px;font-weight:600;cursor:pointer}
+.q-more{display:flex;flex-wrap:wrap;gap:0 20px;border-top:1px solid var(--q-line);padding-top:10px;margin-bottom:-10px}
+.q-more .q-link{font-size:14px;color:var(--q-soft)}
+#breset.zeker{color:#c0392b;font-weight:600}html.dark #breset.zeker{color:#ff9a8d}
+#qa{margin-top:26px}
+#app-content .card{background:none;border:0;padding:0;margin:0;border-radius:0;box-shadow:none;cursor:auto;transform:none}
+#app-content .qmeta{font-size:14px;line-height:1.5;color:var(--q-soft);display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;margin-bottom:10px}
+.qmeta .j{color:var(--q-green)}.qmeta .f{color:#b03a2e}html.dark .qmeta .f{color:#ff9a8d}
+#app-content .qtext{font-size:21px;line-height:1.42;font-weight:600;color:var(--q-ink);margin:0 0 22px;text-wrap:pretty}
+#app-content .opts{gap:10px;margin:0 0 18px}
+#app-content .opt{min-height:54px;padding:13px 16px;border:1px solid var(--q-line);border-radius:12px;font-size:16px;line-height:1.45;gap:12px;align-items:baseline;background:var(--q-card);color:var(--q-ink);font-weight:400}
+#app-content .opt:hover:not(:disabled){border-color:var(--q-soft);background:var(--q-card)}
+#app-content .opt-l{font-size:14px;min-width:14px;color:var(--q-soft)}
+#app-content .opt:disabled:not(.correct):not(.wrong):not(.reveal){color:var(--q-soft)}
+#app-content .opt.correct,#app-content .opt.reveal{background:var(--b-e8f7ee);border-color:#4caf82;color:var(--t-1a6e42);font-weight:600}
+#app-content .opt.wrong{background:var(--b-fdecea);border-color:#e05c5c;color:var(--t-a61c1c);font-weight:600}
+#app-content .opt.correct .opt-l,#app-content .opt.reveal .opt-l,#app-content .opt.wrong .opt-l{color:inherit}
+#app-content .motiv{font-size:14px;line-height:1.5;padding:8px 14px;border-radius:10px;margin-bottom:12px}
+#app-content .exp{margin:0}
+#app-content .exp-note{font-size:15px;line-height:1.65;padding:0;border:0;background:none;color:var(--q-txt);max-width:68ch}
+#app-content .community{margin-top:18px;border-radius:12px}
+#app-content .comm-title{font-size:13px;padding:9px 14px;color:var(--q-soft)}
+#app-content .comm-row{font-size:14px;padding:8px 14px}
+#app-content .comm-letter,#app-content .comm-pct,#app-content .comm-votes{font-size:13px;color:var(--q-soft)}
+#app-content .comm-loading{font-size:13px;padding:14px 0;color:var(--q-soft)}
+#app-content .btnrow{justify-content:flex-end;margin-top:18px}
+#bsk{color:var(--q-soft)}
+#app-content .disp{font-size:13px;padding:5px 11px;margin-bottom:10px}
+#app-content .empty{font-size:16px;color:var(--q-soft);padding:8px 0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#app-content button:focus-visible,#app-content select:focus-visible{outline:2px solid var(--q-green);outline-offset:2px}
+@media(max-width:640px){.q-wrap{padding:8px 18px 36px}.q-top{gap:12px}.q-panel{padding:18px 16px}#qa{margin-top:18px}#app-content .qtext{font-size:19px;margin-bottom:18px}.q-foot .q-main{flex:1 1 auto}#bnt{width:100%}}
+@media(max-width:359px){.q-top{gap:9px}.q-top .lang{display:none}}
+</style>
 <div id="app-content" style="display:block;min-height:100vh;background:var(--b-f8f8f6)">
-  <div style="padding:.6rem 1rem 0;max-width:720px;margin:0 auto">
-    <button onclick="backToMenu()" style="font-size:11px;color:var(--t-4caf82);background:none;border:none;cursor:pointer;padding:0;margin-bottom:.3rem">← Terug naar menu</button>
+<div class="q-wrap">
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">GKE MCQ Oefenbank</h1>
+<div class="q-top">
+  <button type="button" class="q-link" onclick="backToMenu()"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Menu</button>
+  <div id="prog">–</div>
+  <button type="button" class="q-link" id="fbtn" aria-expanded="false" aria-controls="fpanel"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 5h7M13 5h3M2 13h3M9 13h7"/><circle cx="11" cy="5" r="2"/><circle cx="7" cy="13" r="2"/></svg>Filters<i class="dot"></i></button>
+  <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Licht / donker" aria-label="Wissel tussen licht en donker">🌙</button>
+</div>
+<div class="q-bar"><div class="sf" id="sf" style="width:0%"></div></div>
+<div class="q-info"><span id="fsum"></span><span id="score"></span></div>
+<div class="q-panel" id="fpanel" hidden>
+  <div role="group" aria-label="Welke vragen?"><span class="q-lab">Welke vragen?</span><div class="q-chips" data-g="result"></div></div>
+  <div role="group" aria-label="Hoe vaak gevraagd?"><span class="q-lab">Hoe vaak gevraagd?</span><div class="q-chips" data-g="star"></div></div>
+  <div class="q-sels">
+    <label><span class="q-lab">Thema</span><select id="cf"><option value="all">Alle thema's</option></select></label>
+    <label><span class="q-lab">Examenjaar</span><select id="yf"><option value="all">Alle examenjaren</option></select></label>
   </div>
-<div class="wrap">
-<h1>GKE MCQ Oefenbank</h1>
-<p class="sub" id="sub">Examenjaren 2018–2026 · 500+ vragen · Uitleg op basis van Belgische/Nederlandse richtlijnen</p>
-<div class="ctrl">
-  <button class="pill active" data-f="all">Alle vragen</button>
-  <span id="ypills" style="display:contents"></span>
-  <button class="pill" id="bsort" title="Vragen die het vaakst op het examen kwamen eerst tonen">⇅ Meest gevraagd eerst</button>
+  <div role="group" aria-label="Volgorde"><span class="q-lab">Volgorde</span><div class="q-chips" data-g="sort"></div></div>
+  <div class="q-foot"><button type="button" class="q-link" id="fclear">Filters wissen</button><button type="button" class="q-main" id="fdone">Toon vragen</button></div>
+  <div class="q-more"><button type="button" class="q-link" id="bsh">Opnieuw schudden</button><button type="button" class="q-link" id="breset">Voortgang wissen</button></div>
 </div>
-<div class="ctrl">
-  <select id="cf">
-    <option value="all">Alle thema's</option>
-  </select>
-  <select id="yf" title="Filter op examenjaar">
-    <option value="all">Alle examenjaren</option>
-  </select>
-  <span class="prog" id="prog">–</span>
-</div>
-<div class="ctrl" style="margin-top:-2px">
-  <button class="pill pc" id="fc" data-r="correct">✓ Juist</button>
-  <button class="pill pw" id="fw" data-r="wrong">✗ Fout</button>
-  <button class="pill" id="fu" data-r="unseen">◌ Nieuw</button>
-  <button class="btn" id="breset" style="margin-left:auto;font-size:11px;padding:4px 10px">Reset</button>
-</div>
-<div class="stats" id="stats"></div>
-<div class="sbar"><div class="sf" id="sf" style="width:0%"></div></div>
 <div id="qa"></div>
 <div class="btnrow">
-  <button class="btn" id="bsk">Sla over</button>
-  <button class="btn p" id="bnt" style="display:none">Volgende →</button>
-  <button class="btn" id="bsh">Schud</button>
-  
+  <button type="button" class="q-link" id="bsk">Overslaan</button>
+  <button type="button" class="q-main" id="bnt" style="display:none">Volgende vraag</button>
 </div>
 </div>
-
 </div>
 <script>
 
@@ -412,8 +463,8 @@ function renderCommunityStats(result, correctIdx, opts) {
   if (total === 0) return '';
   const LETTERS = ['A','B','C','D','E'];
   const label = cloud
-    ? '&#128101; Hoe iedereen antwoordde &mdash; ' + total + ' antwoorden'
-    : '&#128202; Jouw statistieken &mdash; ' + total + ' antwoorden';
+    ? '&#128101; Hoe iedereen antwoordde &mdash; ' + total + (total === 1 ? ' antwoord' : ' antwoorden')
+    : '&#128202; Jouw statistieken &mdash; ' + total + (total === 1 ? ' antwoord' : ' antwoorden');
   const badge = cloud ? '' : '<span style="font-size:10px;color:var(--t-e6a800)">lokaal</span>';
   let html = '<div class="community"><div class="comm-title"><span>' + label + '</span>' + badge + '</div>';
   opts.forEach((_, i) => {
@@ -961,41 +1012,68 @@ function applyFilters(){
   render();
 }
 
-function updateStats(){
-  const nC=RAW.filter(q=>getRes(q)==='correct').length;
-  const nW=RAW.filter(q=>getRes(q)==='wrong').length;
-  const nU=RAW.filter(q=>getRes(q)==='unseen').length;
-  const savedCount = Object.keys(results).length;
-  const savedBadge = savedCount > 0 ? ` <span class="st u" style="margin-left:auto;font-size:10px">💾 ${savedCount} opgeslagen</span>` : '';
-  document.getElementById('stats').innerHTML=
-    `<span class="st c">✓ ${nC} juist</span>`+
-    `<span class="st w">✗ ${nW} fout</span>`+
-    `<span class="st u">◌ ${nU} nieuw</span>`+savedBadge;
-  document.getElementById('sub').textContent=`Examenjaren 2018–2026 · ${filtered.length} vragen in huidige selectie · Uitleg op basis van Belgische/Nederlandse richtlijnen`;
+// --- weergave: balk, filters en vraag
+const $=id=>document.getElementById(id);
+const en=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' en '+a[a.length-1];
+const GROUPS={
+  result:[['all','Alles'],['unseen','Nog te maken'],['wrong','Fout'],['correct','Juist']],
+  star:[['all','Alles'],['3','Vaak'],['2','Soms'],['1','Eén keer']],
+  sort:[['nee','Door elkaar'],['ja','Meest gevraagd eerst']]};
+const STAR_TIP={3:'In 3 of meer examens',2:'In 2 examens',1:'In 1 examen'};
+function countWith(g,v){ // hoeveel vragen als je in deze groep v kiest, met de andere filters erbij
+  const s=fstar,r=fresult; if(g==='star')fstar=v; else fresult=v;
+  const n=RAW.filter(passQ).length; fstar=s;fresult=r; return n;
 }
-
+function updateStats(){
+  const now={result:fresult,star:fstar,sort:fsort?'ja':'nee'};
+  if(!$('fpanel').hidden)document.querySelectorAll('.q-chips').forEach(box=>{
+    const g=box.dataset.g;
+    if(!box.children.length)GROUPS[g].forEach(([v,l])=>{
+      const b=document.createElement('button');b.type='button';b.className='q-chip';b.dataset.v=v;b.innerHTML=l+(g==='sort'?'':'<span></span>');
+      if(g==='star'&&STAR_TIP[v])b.title=STAR_TIP[v];
+      b.onclick=()=>{ if(g==='result')fresult=v; else if(g==='star')fstar=v; else fsort=v==='ja'; applyFilters(); };
+      box.appendChild(b);
+    });
+    [...box.children].forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===now[g]); if(g!=='sort')b.lastChild.textContent=countWith(g,b.dataset.v);});
+  });
+  $('cf').value=fcat;$('yf').value=fyear;
+  const p=[];
+  if(fresult!=='all')p.push({unseen:'nog te maken',wrong:'fout',correct:'juist'}[fresult]);
+  if(fstar!=='all')p.push({3:'vaak gevraagd',2:'soms gevraagd',1:'één keer gevraagd'}[fstar]);
+  if(fcat!=='all')p.push(fcat);
+  if(fyear!=='all')p.push('examen '+fyear);
+  $('fsum').textContent=p.length?'Filter: '+p.join(', '):'';
+  $('fbtn').classList.toggle('on',p.length>0);
+  $('fclear').style.visibility=p.length?'':'hidden';
+  const n=RAW.filter(passQ).length;
+  $('fdone').textContent=n===1?'Toon 1 vraag':'Toon '+n+' vragen';
+  $('fdone').disabled=!n;$('fdone').style.opacity=n?'':'.45';
+}
+function showProgress(){
+  const n=shuffled.length,k=n?idx%n+1:0;
+  $('prog').innerHTML=n?'<span class="lang">Vraag </span>'+k+' van '+n:'0 vragen';
+  $('sf').style.width=(n?k/n*100:0)+'%';
+  $('score').textContent=total?'Deze ronde '+score+' van '+total+' juist ('+Math.round(score/total*100)+'%)':'';
+}
+function clearFilters(){fstar=fcat=fresult=fyear='all';applyFilters();}
+function panel(open){
+  $('fpanel').hidden=!open;$('fbtn').setAttribute('aria-expanded',open);resetAsk(false);updateStats();
+}
 function render(){
-  const qa=document.getElementById('qa');
-  const bn=document.getElementById('bnt');
-  const bs=document.getElementById('bsk');
-  const p=document.getElementById('prog');
-  const sf=document.getElementById('sf');
+  const qa=$('qa');
+  showProgress();
+  $('bnt').style.display='none';$('bsk').style.display=shuffled.length>1?'':'none';
   if(!shuffled.length){
-    qa.innerHTML='<div class="empty">Geen vragen voor deze filter.</div>';
-    p.textContent='0/0';bn.style.display='none';bs.style.display='';return;
+    qa.innerHTML='<div class="empty">Geen vragen met deze filters.<button type="button" class="q-link" onclick="clearFilters()">Filters wissen</button></div>';
+    return;
   }
-  const q=shuffled[idx%shuffled.length];
-  const pct=total>0?Math.round(score/total*100):0;
-  p.textContent=(idx+1)+'/'+shuffled.length+(total>0?' · '+score+'/'+total+' ('+pct+'%)':'');
-  sf.style.width=pct+'%';
-  bn.style.display='none';bs.style.display='';
-  const prev=getRes(q);
-  const prevBadge=prev==='correct'?'<span class="pbadge c">✓ eerder juist</span>':
-                  prev==='wrong'?'<span class="pbadge w">✗ eerder fout</span>':'';
-  const disp=q.d?'<div class="disp">! Meerdere antwoorden verdedigd in het examen</div>':'';
-  let html=`<div class="card"><div class="qmeta">${(q.yrs&&q.yrs.length)?q.yrs.map(y=>'<span class="ychip" title="Gevraagd op het examen van '+y+'">'+y+'</span>').join(''):'<span class="ychip unk" title="Niet teruggevonden in de examenreconstructies 2018–2026">jaar onbekend</span>'}<span class="ctag">${q.c}</span>${q.img?'<span class="ctag" style="background:var(--b-fff8e1);border-color:var(--l-f9c74f);color:var(--t-8a6000)">📷 Foto</span>':''}${prevBadge}</div>${disp}${q.img?'<div style="text-align:center;margin:.5rem 0 .7rem"><img src="'+q.img+'" style="max-width:100%;max-height:260px;border-radius:8px;border:1px solid var(--l-eeeeee);object-fit:contain" alt="Examenfoto"></div>':''}<p class="qtext">${q.q}</p><div class="opts" id="opts">`;
-  q.o.forEach((o,i)=>html+=`<button class="opt" data-i="${i}" onclick="sel(this)">`+
-    `<span class="opt-l">${LETTERS[i]}.</span>${o}</button>`);
+  const q=shuffled[idx%shuffled.length],prev=getRes(q);
+  const when=(q.yrs&&q.yrs.length)?'examen '+en([...new Set(q.yrs)]):'jaar onbekend';
+  const before=prev==='correct'?'<span class="j">Eerder juist</span>':prev==='wrong'?'<span class="f">Eerder fout</span>':'';
+  const disp=q.d?'<div class="disp">Meerdere antwoorden verdedigd in het examen</div>':'';
+  let html=`<div class="card"><div class="qmeta"><span>${q.c} · ${when}</span>${before}</div>${disp}${q.img?'<div style="text-align:center;margin:.5rem 0 1rem"><img src="'+q.img+'" style="max-width:100%;max-height:320px;border-radius:12px;border:1px solid var(--q-line);object-fit:contain" alt="Examenfoto"></div>':''}<p class="qtext">${q.q}</p><div class="opts" id="opts">`;
+  q.o.forEach((o,i)=>html+=`<button type="button" class="opt" data-i="${i}" onclick="sel(this)">`+
+    `<span class="opt-l">${LETTERS[i]}</span><span style="flex:1;min-width:0">${o}</span></button>`);
   html+=`</div><div id="na"></div></div>`;
   qa.innerHTML=html;
   answered=false;
@@ -1024,9 +1102,7 @@ async function sel(btn){
   document.getElementById('na').innerHTML=`<div class="motiv ${ok?'motiv-ok':'motiv-fail'}">${motiv}</div><div class="exp"><div class="exp-note">${q.n}</div><div id="comm-stats"></div></div>`;
   document.getElementById('bnt').style.display='';
   document.getElementById('bsk').style.display='none';
-  const pct=total>0?Math.round(score/total*100):0;
-  document.getElementById('prog').textContent=(idx+1)+'/'+shuffled.length+' · '+score+'/'+total+' ('+pct+'%)';
-  document.getElementById('sf').style.width=pct+'%';
+  showProgress();
   updateStats();
   // Record vote + show community stats
   const commEl = document.getElementById('comm-stats');
@@ -1051,51 +1127,32 @@ async function sel(btn){
 
 
 
-document.getElementById('bnt').onclick=()=>{idx=(idx+1)%shuffled.length;answered=false;render()};
-document.getElementById('bsk').onclick=()=>{idx=(idx+1)%shuffled.length;answered=false;render()};
-document.getElementById('bsh').onclick=()=>{shuffled=orderQ(RAW.filter(passQ).map(buildQ));idx=0;score=0;total=0;render()};
-document.getElementById('breset').onclick=()=>{
-  Object.keys(results).forEach(k=>delete results[k]); 
-  saveResults(results); 
-  score=0;total=0;idx=0;answered=false;
-  updateStats();applyFilters();
+const go=()=>{idx=(idx+1)%shuffled.length;answered=false;render();if(scrollY>60)scrollTo(0,0)};
+$('bnt').onclick=go;$('bsk').onclick=go;
+$('fbtn').onclick=()=>panel($('fpanel').hidden);
+$('fdone').onclick=()=>{panel(false);scrollTo(0,0)};
+$('fclear').onclick=clearFilters;
+$('bsh').onclick=()=>{applyFilters();panel(false)};
+$('fpanel').addEventListener('keydown',e=>{if(e.key==='Escape'){panel(false);$('fbtn').focus()}});
+// voortgang wissen: twee keer tikken
+let askTimer;
+function resetAsk(on){clearTimeout(askTimer);const b=$('breset');b.classList.toggle('zeker',on);b.textContent=on?'Zeker? Tik nog eens om alles te wissen':'Voortgang wissen';if(on)askTimer=setTimeout(()=>resetAsk(false),5000);}
+$('breset').onclick=()=>{
+  if(!$('breset').classList.contains('zeker'))return resetAsk(true);
+  resetAsk(false);
+  Object.keys(results).forEach(k=>delete results[k]);
+  saveResults(results);
+  applyFilters();
 };
 (function(){
-  const box=document.getElementById('ypills');
-  const fc={1:0,2:0,3:0};RAW.forEach(q=>{const n=nYrs(q);if(n)fc[Math.min(n,3)]++;});
-  [['3','Vaak gevraagd','fq3','in 3 of meer examens'],['2','Soms gevraagd','','in 2 examens'],['1','Eenmalig gevraagd','','in 1 examen']].forEach(([f,l,cl,t])=>{const b=document.createElement('button');b.className='pill '+cl;b.dataset.f=f;b.title=l+': '+t+' ('+fc[f]+' vragen)';b.textContent=l;box.appendChild(b);});
   const cnt={};RAW.forEach(q=>(q.yrs||[]).forEach(y=>cnt[y]=(cnt[y]||0)+1));
-  const ys=document.getElementById('yf');
-  Object.keys(cnt).sort().reverse().forEach(y=>{const o=document.createElement('option');o.value=y;o.textContent='Examen '+y+' ('+cnt[y]+')';ys.appendChild(o);});
-  ys.onchange=e=>{fyear=e.target.value;applyFilters()};
-  const bs=document.getElementById('bsort');bs.classList.add('sort');
-  bs.onclick=()=>{fsort=!fsort;bs.classList.toggle('active',fsort);applyFilters()};
+  const add=(s,v,l)=>{const o=document.createElement('option');o.value=v;o.textContent=l;s.appendChild(o);};
+  Object.keys(cnt).sort().reverse().forEach(y=>add($('yf'),y,'Examen '+y+' ('+cnt[y]+')'));
+  const cats=[...new Set(RAW.map(q=>q.c))].sort(),foto=c=>c.startsWith('Foto:');
+  [...cats.filter(c=>!foto(c)),...cats.filter(foto)].forEach(c=>add($('cf'),c,c));
+  $('yf').onchange=e=>{fyear=e.target.value;applyFilters()};
+  $('cf').onchange=e=>{fcat=e.target.value;applyFilters()};
 })();
-document.querySelectorAll('.pill[data-f]').forEach(b=>{
-  b.onclick=()=>{document.querySelectorAll('.pill[data-f]').forEach(x=>x.classList.remove('active'));b.classList.add('active');fstar=b.dataset.f;applyFilters()};
-});
-// Dynamisch vullen van de thema-dropdown vanuit RAW data
-(function(){
-  const sel = document.getElementById('cf');
-  const allCatsSet = [...new Set(RAW.map(q => q.c))];
-  const regular = allCatsSet.filter(c => !c.startsWith('Foto:')).sort();
-  const foto = allCatsSet.filter(c => c.startsWith('Foto:')).sort();
-  [...regular, ...foto].forEach(cat => {
-    const opt = document.createElement('option');
-    opt.value = cat;
-    opt.textContent = cat;
-    sel.appendChild(opt);
-  });
-})();
-document.getElementById('cf').onchange=e=>{fcat=e.target.value;applyFilters()};
-['fc','fw','fu'].forEach(id=>{
-  document.getElementById(id).onclick=function(){
-    const was=this.classList.contains('active');
-    document.querySelectorAll('.pill[data-r]').forEach(x=>x.classList.remove('active'));
-    if(!was){this.classList.add('active');fresult=this.dataset.r;}else{fresult='all';}
-    applyFilters();
-  };
-});
 
 filtered=RAW;shuffled=RAW.map(buildQ);shuf(shuffled);
 updateStats();render();
