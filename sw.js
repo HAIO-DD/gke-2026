@@ -1,6 +1,6 @@
 // Zorgt dat de app ook zonder internet opent. Met internet wordt altijd eerst de nieuwste versie opgehaald.
-const CACHE = 'gke-app-v1', FONTS = 'gke-fonts-v1';
-const FILES = ['./', 'vkr.html', 'huisartsenproef.html', 'koffie.html', 'config.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'gke-app-v2', FONTS = 'gke-fonts-v1';
+const FILES = ['./', 'mcq.html', 'stations.html', 'consultatie.html', 'longcase.html', 'vkr.html', 'huisartsenproef.html', 'koffie.html', 'config.js', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)

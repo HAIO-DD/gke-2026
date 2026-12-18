@@ -7,6 +7,12 @@
 <meta name="theme-color" content="#ffcb3d">
 <meta name="apple-mobile-web-app-title" content="GKE 2026">
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})</script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="d4ea2526-5692-48fb-a324-84e1f4be4e95" data-domains="haio-dd.github.io"></script>
+<script>/* anonieme bezoekersteller: telt onderdelen, en hoogstens om de 4,5 min. dat iemand nog bezig is */
+(function(){var last=Date.now();
+  window.gkeTel=function(naam){try{if(window.umami)umami.track(naam)}catch(e){}};
+  ['click','keydown'].forEach(function(x){addEventListener(x,function(){if(Date.now()-last>270000){last=Date.now();gkeTel('Nog bezig')}},{passive:true})});
+})()</script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Trakteer Ravi op een koffie">
 <meta property="og:description" content="Kies een bedrag en scan de QR-code met je bankapp.">
