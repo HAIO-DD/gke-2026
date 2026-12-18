@@ -255,8 +255,9 @@ html.dark .sbar{background:#33373f}
   var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
   var inapp=/FBAN|FBAV|FB_IAB|Instagram|Messenger|; wv[)]/.test(ua);
   if(app){if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});return}
-  if(ios||android)box.style.display='block';
-  addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;box.style.display='block';if(busy)go()});
+  if(!ios&&!android)return; // niet op laptop of desktop
+  box.style.display='block';
+  addEventListener('beforeinstallprompt',function(e){e.preventDefault();ask=e;if(busy)go()});
   addEventListener('appinstalled',function(){box.style.display='none'});
   function go(){var a=ask;ask=null;busy=false;tx.style.display='none';a.prompt()}
   document.getElementById('inst-b').onclick=function(){
@@ -371,6 +372,30 @@ function qKey(t) {
 
 if (history.state && history.state.mod) history.replaceState(null, '');
 addEventListener('popstate', e => { if (e.state && e.state.mod) openModule(e.state.mod); else showMenu(); });
+(function(){
+  // Vergelijkt de datum van deze pagina met die op de server. Raakt localStorage (antwoorden) niet aan.
+  let mine=Date.parse(document.lastModified)||0, seen=0, stale=0, last=0;
+  const inMenu=()=>document.getElementById('main-menu').style.display!=='none';
+  const go=()=>{
+    if(!stale||!inMenu())return;
+    try{ if(sessionStorage.getItem('gke_versie')===String(stale))return; sessionStorage.setItem('gke_versie',String(stale)); }catch(e){return}
+    location.reload();
+  };
+  const check=()=>{
+    if(!/^https?:$/.test(location.protocol)||Date.now()-last<10000)return go();
+    last=Date.now();
+    fetch('./',{method:'HEAD',cache:'no-cache'}).then(x=>{
+      const d=x.ok&&Date.parse(x.headers.get('last-modified'));
+      if(!d)return;
+      if(d>mine+1000||(seen&&d>seen)){stale=d;go()}
+      seen=seen||d;
+    }).catch(()=>{});
+  };
+  check();
+  addEventListener('pageshow',e=>{if(e.persisted)check()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')check()});
+  window.gkeVernieuw=go;
+})();
 const STATS = window.GKE_STATS || {};
 const HAS_SHARED = !!(STATS.url && STATS.key);
 
@@ -1130,6 +1155,7 @@ function backToMenu() {
   showMenu();
 }
 function showMenu() {
+  setTimeout(()=>window.gkeVernieuw&&gkeVernieuw(),0);
   document.getElementById('main-menu').style.display = 'flex';
   document.getElementById('app-content').style.display = 'none';
   document.getElementById('osce-content').style.display = 'none';

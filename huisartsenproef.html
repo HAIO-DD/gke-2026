@@ -322,6 +322,44 @@
   .theme-toggle:active { transform: scale(.96); }
   @media (max-width: 640px){ .theme-toggle { top: 10px; right: 10px; width: 38px; height: 38px; font-size: 17px; } }
   .foottip { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--ink-soft); margin-top: 8px; }
+
+  /* EBM: theorie dichtklapbaar, artikels als aparte modules */
+  .scroll-x { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  details.theory { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 22px; }
+  details.theory > summary { cursor: pointer; list-style: none; padding: 16px 20px; display: flex; align-items: center; gap: 12px; }
+  details.theory > summary::-webkit-details-marker { display: none; }
+  details.theory > summary .tw { font-family: 'IBM Plex Mono', monospace; color: var(--accent); transition: transform .2s; flex: none; }
+  details.theory[open] > summary .tw { transform: rotate(90deg); }
+  details.theory > summary b { display: block; font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; line-height: 1.25; }
+  details.theory > summary small { font-size: 14.5px; color: var(--ink-soft); line-height: 1.35; display: block; }
+  details.theory .ebm-topic { border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; margin: 0; background: none; padding: 4px 20px; }
+  details.theory .foottip { margin: 0; padding: 14px 20px 18px; border-top: 1px solid var(--line); }
+  .art { appearance: none; width: 100%; text-align: left; cursor: pointer; display: block; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 15px 18px; margin-bottom: 10px; box-shadow: var(--shadow); font-family: 'Newsreader', Georgia, serif; transition: border-color .15s; }
+  .art:hover { border-color: var(--ink-soft); }
+  .art:focus-visible, .ebm-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .art-top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink-soft); }
+  .art-st { margin-left: auto; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+  .art-st.bezig { color: var(--gold); border-color: var(--gold); background: var(--ai-bg); }
+  .art-st.klaar { color: var(--green-ok); border-color: var(--green-ok); background: var(--green-bg); }
+  .art-t { display: block; font-size: 18.5px; line-height: 1.35; font-weight: 600; margin: 7px 0 10px; }
+  .art-b { display: flex; align-items: center; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--ink-soft); }
+  .art-b .pbar, .ebm-stick .pbar { flex: 1; }
+  .ebm-back { appearance: none; border: 0; background: none; cursor: pointer; color: var(--accent-2); font-family: 'IBM Plex Mono', monospace; font-size: 13px; padding: 8px 0; }
+  .ebm-h { font-family: 'Fraunces', serif; font-weight: 600; font-size: 25px; line-height: 1.25; margin: 6px 0 8px; }
+  .ebm-sub { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .ebm-stick { display: flex; align-items: center; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
+  #ebmList .qcard { margin-bottom: 14px; min-height: 0; }
+  .ebm-end { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 22px 0 8px; }
+  .ebm-done { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; flex: 1 0 100%; }
+  html.dark .opt.correct { color: #c4ead1; } html.dark .opt.wrong { color: #f3c6b0; }
+  @media (max-width: 640px){
+    details.theory .ebm-topic { padding: 4px 16px; }
+    details.theory > summary { padding: 14px 16px; }
+    details.acc .content { padding-left: 0; }
+    .defrow { padding: 6px 14px; }
+    .kracht-tbl { font-size: 12.5px; } .kracht-tbl th, .kracht-tbl td { padding: 6px 5px; } .kracht-tbl th { font-size: 10px; letter-spacing: 0; }
+    #ebmList .qcard { padding: 20px 18px; }
+  }
 </style>
 <script>/* licht/donker: één keuze voor alle pagina's */
 (function(){
@@ -391,12 +429,12 @@
   </section>
 
   <section class="panel" id="ebm">
-    <p class="lead">De inhoud van de tekst wisselt elk jaar — de methodologie niet. Beheers deze theorie en de toetsing wordt herkenbaar. Daaronder de échte EBM-opdrachten van 2019 t.e.m. 2026 per artikel, de recentste eerst.</p>
+    <p class="lead only-list">De inhoud van de tekst wisselt elk jaar — de methodologie niet. Beheers deze theorie en de toetsing wordt herkenbaar. Daaronder de échte EBM-opdrachten van 2019 t.e.m. 2026 per artikel, de recentste eerst.</p>
     <div id="ebmTheory"></div>
-    <h2 class="sec">Oefencasussen 2019–2026</h2>
-    <p class="note">De teksten die op de examens werden voorgelegd, met de gestelde vragen. Klik een antwoord voor feedback. Voortgang wordt bewaard.</p>
+    <h2 class="sec only-list">Oefencasussen 2019–2026</h2>
+    <p class="note only-list">De teksten die op de examens werden voorgelegd. Open een artikel om de bijhorende vragen te maken. Je voortgang wordt per artikel bewaard.</p>
     <div id="ebmList"></div>
-    <div class="toolbar" style="margin-top:18px">
+    <div class="toolbar only-list" style="margin-top:18px">
       <span class="spacer"></span>
       <button class="btn ghost" id="resetEbm">Reset onderdeel</button>
     </div>
@@ -1446,6 +1484,7 @@ document.querySelectorAll('.tab').forEach(t=>{
     document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
     document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
     t.classList.add('active');
+    if(ebmOpen!==null) history.back();   // artikel sluiten
     document.getElementById(t.dataset.panel).classList.add('active');
     window.scrollTo({top:0,behavior:'smooth'});
   };
@@ -1844,7 +1883,7 @@ function acc(title,content,open){ return `<details class="acc"${open?' open':''}
 function renderEbmTheory(){
   const box=document.getElementById('ebmTheory');
   box.innerHTML=`
-  <h2 class="sec">Methodologie — de vaste theorie</h2>
+  <details class="theory"><summary><span class="tw">▸</span><span><b>Methodologie &amp; theorie</b><small>Studietypes, testen, effectmaten, bias en de vaste leesroute</small></span></summary>
   <div class="ebm-topic">
     ${acc("Soorten studies & bewijshiërarchie", `
       <p>Studiedesigns, van zwakker naar sterker bewijs:</p>
@@ -2017,24 +2056,114 @@ function renderEbmTheory(){
       </dl>
       <div class="callout"><strong>Screeningcriteria (Wilson &amp; Jungner):</strong> de aandoening is een relevant gezondheidsprobleem · er is een herkenbaar voorklinisch stadium · een valide en aanvaardbare test bestaat · er is een effectieve, toegankelijke behandeling · vroegbehandeling verbetert de prognose · het geheel is kosteneffectief en aanvaardbaar voor de patiënt.</div>`)}
   </div>
-  <div class="foottip">Vaste leesroute bij elke opdracht: ① welk studietype? ② wat is het primaire eindpunt en is het klinisch relevant? ③ absolute of relatieve maat? ④ welke bias dreigt? ⑤ wat zegt het betrouwbaarheidsinterval?</div>`;
+  <div class="foottip">Vaste leesroute bij elke opdracht: ① welk studietype? ② wat is het primaire eindpunt en is het klinisch relevant? ③ absolute of relatieve maat? ④ welke bias dreigt? ⑤ wat zegt het betrouwbaarheidsinterval?</div></details>`;
+  box.querySelectorAll('.kracht-tbl,.bayes2x2,.twobytwo,.logscale,.lr-scale').forEach(x=>{ const w=el('div','scroll-x'); x.replaceWith(w); w.appendChild(x); });
+  box.querySelectorAll('details.acc').forEach(x=>x.open=false);
 }
 
-function renderEbmCases(){
-  const list=document.getElementById('ebmList'); list.innerHTML='';
-  EBM.forEach((blk,bi)=>{
-    const head=el('div','ebm-case-head');
-    head.innerHTML=`<h3 class="sub" style="margin:0">${blk.src}</h3>`+
-      (blk.yr?`<span class="qtag yr">${yrList(blk.yr).join(' · ')}</span>`:``)+
-      `<a class="src-link" href="${blk.url}" target="_blank" rel="noopener">${blk.url}</a>`;
-    list.appendChild(head);
-    blk.items.forEach(it=>{
-      const q={id:it.id,cat:"EBM",q:it.q,opts:it.opts,correct:it.correct,exp:it.exp,aiOpts:it.aiOpts};
-      list.appendChild(qCard(q,"ebm",null,null));
-    });
-  });
+let ebmOpen=null, ebmFilter='alle', ebmListY=0;
+try{ history.scrollRestoration='manual'; }catch(e){}
+
+function ebmStat(blk){
+  const a=blk.items.map(it=>store.ebm[it.id]).filter(Boolean);
+  const n=blk.items.length, done=a.length, ok=a.filter(x=>x.correct).length;
+  return {n,done,ok,st:done===0?'nieuw':done<n?'bezig':'klaar'};
 }
-wireReset('resetEbm','Kritisch lezen',()=>{ store.ebm={}; queueSave(); renderEbmCases(); });
+function ebmName(blk){
+  const i=blk.src.indexOf(' — ');
+  const t=i<0?blk.src:blk.src.slice(i+3);
+  return {code:i<0?'':blk.src.slice(0,i), title:t.charAt(0).toUpperCase()+t.slice(1)};
+}
+const EBM_LBL={nieuw:'Nieuw',bezig:'Bezig',klaar:'✓ Afgewerkt'};
+const ebmBar=s=>`<span class="pbar"><div style="width:${Math.round(s.done/s.n*100)}%"></div></span>`;
+function ebmCount(s){ return s.done?`${s.done}/${s.n} gemaakt · ${s.ok} juist`:`${s.n} vragen`; }
+
+function renderEbmCases(){
+  const inArt=ebmOpen!==null;
+  document.querySelectorAll('#ebm .only-list').forEach(x=>x.style.display=inArt?'none':'');
+  if(inArt) renderEbmArticle(ebmOpen); else renderEbmOverview();
+}
+function renderEbmOverview(){
+  const list=document.getElementById('ebmList'); list.innerHTML='';
+  const st=EBM.map(ebmStat), cnt=k=>k==='alle'?EBM.length:st.filter(s=>s.st===k).length;
+  const tot=st.reduce((a,s)=>({n:a.n+s.n,done:a.done+s.done,ok:a.ok+s.ok}),{n:0,done:0,ok:0});
+  list.appendChild(el('div','ebm-stick',`${ebmBar(tot)}<span>${cnt('klaar')}/${EBM.length} artikels afgewerkt</span>`));
+  const bar=el('div','toolbar');
+  [['alle','Alle'],['nieuw','Nieuw'],['bezig','Bezig'],['klaar','Afgewerkt']].forEach(([k,l])=>{
+    const c=el('button','chip'+(ebmFilter===k?' on':''),`${l}<span class="badge">${cnt(k)}</span>`);
+    c.setAttribute('aria-pressed',ebmFilter===k);
+    c.onclick=()=>{ ebmFilter=k; renderEbmOverview(); };
+    bar.appendChild(c);
+  });
+  list.appendChild(bar);
+  let shown=0;
+  EBM.forEach((blk,bi)=>{
+    const s=st[bi]; if(ebmFilter!=='alle'&&s.st!==ebmFilter) return;
+    shown++;
+    const nm=ebmName(blk);
+    const b=el('button','art',`<span class="art-top"><span class="qtag yr">${yrList(blk.yr).join(' · ')}</span><span>${nm.code}</span><span class="art-st ${s.st}">${EBM_LBL[s.st]}</span></span><span class="art-t">${nm.title}</span><span class="art-b">${ebmBar(s)}<span>${ebmCount(s)}</span></span>`);
+    b.onclick=()=>openEbm(bi);
+    list.appendChild(b);
+  });
+  if(!shown) list.appendChild(el('div','empty','Geen artikels in deze lijst.'));
+}
+function ebmTop(node){
+  const nav=document.querySelector('nav.tabs');
+  window.scrollTo({top:Math.max(0,node.getBoundingClientRect().top+window.scrollY-nav.offsetHeight-14),behavior:'instant'});
+}
+function openEbm(bi,replace){
+  if(ebmOpen===null) ebmListY=window.scrollY;
+  ebmOpen=bi;
+  history[replace?'replaceState':'pushState']({ebm:bi},'');
+  showEbmArticle();
+}
+function showEbmArticle(){
+  renderEbmCases();
+  const s=ebmStat(EBM[ebmOpen]), list=document.getElementById('ebmList');
+  let target=list;
+  if(s.st==='bezig') target=list.querySelectorAll('.qcard')[EBM[ebmOpen].items.findIndex(it=>!store.ebm[it.id])]||list;
+  ebmTop(target);
+}
+function closeEbm(){ // terug naar het overzicht, op dezelfde plaats
+  ebmOpen=null; renderEbmCases();
+  if(document.getElementById('ebm').classList.contains('active')) window.scrollTo({top:ebmListY,behavior:'instant'});
+}
+function renderEbmArticle(bi){
+  const blk=EBM[bi], nm=ebmName(blk), list=document.getElementById('ebmList'); list.innerHTML='';
+  const back=el('button','ebm-back','← Alle artikels'); back.onclick=()=>history.back(); list.appendChild(back);
+  list.appendChild(el('h2','ebm-h',nm.title));
+  list.appendChild(el('div','ebm-sub',`<span class="qtag yr">${yrList(blk.yr).join(' · ')}</span>${nm.code?`<span class="foottip" style="margin:0">${nm.code}</span>`:''}<a class="src-link" href="${blk.url}" target="_blank" rel="noopener">${/ebm\.ugent|\d$/.test(blk.url)?'Artikel openen':'Bron openen'} ↗</a>`));
+  const stick=el('div','ebm-stick'); list.appendChild(stick);
+  const end=el('div','ebm-end');
+  const upd=()=>{
+    const s=ebmStat(blk);
+    stick.innerHTML=`${ebmBar(s)}<span>${ebmCount(s)}</span>`;
+    end.innerHTML='';
+    if(s.st==='klaar') end.appendChild(el('div','ebm-done',`Artikel afgewerkt: ${s.ok}/${s.n} juist`));
+    const order=EBM.map((_,k)=>(bi+1+k)%EBM.length).filter(k=>k!==bi);
+    const next=order.find(k=>ebmStat(EBM[k]).st!=='klaar');
+    if(next!==undefined){ const n=el('button','btn'+(s.st==='klaar'?'':' ghost'),'Volgend artikel →'); n.onclick=()=>openEbm(next,true); end.appendChild(n); }
+    const o=el('button','btn ghost','Alle artikels'); o.onclick=()=>history.back(); end.appendChild(o);
+    if(s.done){ const x=el('button','btn soft','Opnieuw maken'); x.id='resetArt'; end.appendChild(x);
+      wireReset('resetArt','',()=>{ blk.items.forEach(it=>delete store.ebm[it.id]); queueSave(); showEbmArticle(); }); }
+  };
+  blk.items.forEach((it,k)=>{
+    const card=qCard({id:it.id,cat:`Vraag ${k+1} / ${blk.items.length}`,q:it.q,opts:it.opts,correct:it.correct,exp:it.exp,aiOpts:it.aiOpts},"ebm",null,null);
+    card.addEventListener('click',()=>{ if(ebmStat(blk).done!==+stick.dataset.d){ stick.dataset.d=ebmStat(blk).done; upd(); } });
+    list.appendChild(card);
+  });
+  list.appendChild(end);
+  stick.dataset.d=ebmStat(blk).done; upd();
+}
+addEventListener('popstate',e=>{
+  if(e.state&&e.state.ebm!=null){ document.querySelector('.tab[data-panel="ebm"]').classList.contains('active')||ebmTab(); ebmOpen=e.state.ebm; showEbmArticle(); }
+  else if(ebmOpen!==null) closeEbm();
+});
+function ebmTab(){
+  document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));
+  document.querySelector('.tab[data-panel="ebm"]').classList.add('active'); document.getElementById('ebm').classList.add('active');
+}
+wireReset('resetEbm','Kritisch lezen',()=>{ store.ebm={}; ebmFilter='alle'; queueSave(); renderEbmCases(); });
 
 /* ============================================================
    INIT
@@ -2045,7 +2174,8 @@ wireReset('resetEbm','Kritisch lezen',()=>{ store.ebm={}; queueSave(); renderEbm
   renderSituIntro();
   renderSitu();
   renderEbmTheory();
-  renderEbmCases();
+  if(history.state&&EBM[history.state.ebm]){ ebmTab(); ebmOpen=history.state.ebm; showEbmArticle(); }
+  else renderEbmCases();
 })();
 </script>
 </body>
