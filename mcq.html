@@ -307,7 +307,7 @@ h1 small{font-weight:400;color:var(--t-999999);font-size:11px;margin-left:6px}
 html.dark{--q-ink:#e8eaee;--q-txt:#d0d4da;--q-soft:#a4aab3;--q-line:#3a3f48;--q-track:#2c3038;--q-card:#1e2128;--q-on:#e4e6eb;--q-onfg:#15171c;--q-onsub:#4b515b;--q-green:#7fd0a3}
 #app-content{font-family:Inter,system-ui,sans-serif;color:var(--q-ink)}
 #app-content button,#app-content select{font-family:inherit}
-.q-wrap{max-width:720px;margin:0 auto;padding:20px 24px 48px}
+.q-wrap{max-width:720px;margin:0 auto;padding:20px 24px calc(96px + env(safe-area-inset-bottom,0px))}
 .q-top{display:flex;align-items:center;gap:14px}
 .q-link{border:0;background:none;color:var(--q-green);font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;padding:0}
 .q-top #prog{flex:1;text-align:center;font-size:15px;color:var(--q-soft);font-variant-numeric:tabular-nums;margin:0}
@@ -355,12 +355,14 @@ html.dark{--q-ink:#e8eaee;--q-txt:#d0d4da;--q-soft:#a4aab3;--q-line:#3a3f48;--q-
 #app-content .comm-row{font-size:14px;padding:8px 14px}
 #app-content .comm-letter,#app-content .comm-pct,#app-content .comm-votes{font-size:13px;color:var(--q-soft)}
 #app-content .comm-loading{font-size:13px;padding:14px 0;color:var(--q-soft)}
-#app-content .btnrow{justify-content:flex-end;margin-top:18px}
-#bsk{color:var(--q-soft)}
+#app-content .btnrow{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;background:var(--b-f8f8f6);border-top:1px solid var(--q-line);padding:10px max(24px,calc((100vw - 672px)/2)) calc(10px + env(safe-area-inset-bottom,0px));justify-content:flex-end;flex-wrap:nowrap}
+.btnrow .q-main{min-width:170px}
+#bsk{background:var(--q-card);color:var(--q-txt);border:1px solid var(--q-line);font-weight:400}
+.q-panel:not([hidden])~.btnrow{display:none!important}
 #app-content .disp{font-size:13px;padding:5px 11px;margin-bottom:10px}
 #app-content .empty{font-size:16px;color:var(--q-soft);padding:8px 0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 #app-content button:focus-visible,#app-content select:focus-visible{outline:2px solid var(--q-green);outline-offset:2px}
-@media(max-width:640px){.q-wrap{padding:8px 18px 36px}.q-top{gap:12px}.q-panel{padding:18px 16px}#qa{margin-top:18px}#app-content .qtext{font-size:19px;margin-bottom:18px}.q-foot .q-main{flex:1 1 auto}#bnt{width:100%}}
+@media(max-width:640px){.q-wrap{padding:8px 18px calc(92px + env(safe-area-inset-bottom,0px))}#app-content .btnrow{padding-left:18px;padding-right:18px}.btnrow .q-main{flex:1}.q-top{gap:12px}.q-panel{padding:18px 16px}#qa{margin-top:18px}#app-content .qtext{font-size:19px;margin-bottom:18px}.q-foot .q-main{flex:1 1 auto}}
 @media(max-width:359px){.q-top{gap:9px}.q-top .lang{display:none}}
 </style>
 <div id="app-content" style="display:block;min-height:100vh;background:var(--b-f8f8f6)">
@@ -387,7 +389,7 @@ html.dark{--q-ink:#e8eaee;--q-txt:#d0d4da;--q-soft:#a4aab3;--q-line:#3a3f48;--q-
 </div>
 <div id="qa"></div>
 <div class="btnrow">
-  <button type="button" class="q-link" id="bsk">Overslaan</button>
+  <button type="button" class="q-main" id="bsk">Overslaan</button>
   <button type="button" class="q-main" id="bnt" style="display:none">Volgende vraag</button>
 </div>
 </div>
@@ -1129,6 +1131,11 @@ async function sel(btn){
 
 const go=()=>{idx=(idx+1)%shuffled.length;answered=false;render();if(scrollY>60)scrollTo(0,0)};
 $('bnt').onclick=go;$('bsk').onclick=go;
+addEventListener('keydown',e=>{ // toetsenbord: Enter of pijl rechts = volgende, zodra je geantwoord hebt
+  if((e.key!=='Enter'&&e.key!=='ArrowRight')||e.repeat||e.ctrlKey||e.altKey||e.metaKey||!answered||!$('fpanel').hidden)return;
+  if(e.key==='Enter'&&e.target.closest&&e.target.closest('button:not(:disabled),select,a'))return;
+  e.preventDefault();go();
+});
 $('fbtn').onclick=()=>panel($('fpanel').hidden);
 $('fdone').onclick=()=>{panel(false);scrollTo(0,0)};
 $('fclear').onclick=clearFilters;
