@@ -23,118 +23,146 @@
 <meta name="claude:search" content="Nederlandstalige oefenapp voor het GKE (Geneeskundig Klinisch Eindexamen). Hoofdmenu met meerkeuzevragen, stationsproeven, klinisch consult, communicatie, farmacotherapie en longcases, telkens met examenjaren. Lichte pagina met witte kaarten en pixelletters; ook een quiz of vragenbank voor studenten geneeskunde.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f0;color:#1a1a1a;min-height:100vh}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--b-f5f5f0);color:var(--t-1a1a1a);min-height:100vh}
 .wrap{max-width:760px;margin:0 auto;padding:1.5rem 1rem}
 h1{font-size:20px;font-weight:500;margin-bottom:4px}
-.sub{font-size:12px;color:#666;margin-bottom:1rem}
+.sub{font-size:12px;color:var(--t-666666);margin-bottom:1rem}
 .ctrl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:.5rem;align-items:center}
-.pill{padding:4px 10px;border:0.5px solid #ccc;border-radius:8px;background:#fff;color:#555;cursor:pointer;font-size:12px;transition:all .15s}
-.pill.active{background:#eee;color:#111;border-color:#999;font-weight:500}
-.pill.pc.active{background:#e8f7ee;border-color:#4caf82;color:#1a6e42}
-.pill.pw.active{background:#fdecea;border-color:#e05c5c;color:#a61c1c}
-select{font-size:12px;padding:4px 8px;border:0.5px solid #ccc;border-radius:8px;background:#fff}
-.prog{font-size:11px;color:#888;margin-left:auto}
-.sbar{background:#e0e0e0;border-radius:99px;height:3px;margin-bottom:.8rem;overflow:hidden}
-.sf{height:100%;background:#4caf82;border-radius:99px;transition:width .3s}
+.pill{padding:4px 10px;border:0.5px solid var(--l-cccccc);border-radius:8px;background:var(--b-ffffff);color:var(--t-555555);cursor:pointer;font-size:12px;transition:all .15s}
+.pill.active{background:var(--b-eeeeee);color:var(--t-111111);border-color:var(--l-999999);font-weight:500}
+.pill.pc.active{background:var(--b-e8f7ee);border-color:var(--l-4caf82);color:var(--t-1a6e42)}
+.pill.pw.active{background:var(--b-fdecea);border-color:var(--l-e05c5c);color:var(--t-a61c1c)}
+select{font-size:12px;padding:4px 8px;border:0.5px solid var(--l-cccccc);border-radius:8px;background:var(--b-ffffff)}
+.prog{font-size:11px;color:var(--t-888888);margin-left:auto}
+.sbar{background:var(--b-e0e0e0);border-radius:99px;height:3px;margin-bottom:.8rem;overflow:hidden}
+.sf{height:100%;background:var(--b-4caf82);border-radius:99px;transition:width .3s}
 .stats{display:flex;gap:8px;margin-bottom:.8rem;flex-wrap:wrap}
 .st{font-size:11px;padding:3px 9px;border-radius:99px;border:0.5px solid}
-.st.c{background:#e8f7ee;border-color:#4caf82;color:#1a6e42}
-.st.w{background:#fdecea;border-color:#e05c5c;color:#a61c1c}
-.st.u{background:#f0f0f0;border-color:#ccc;color:#666}
-.card{background:#fff;border:0.5px solid #ddd;border-radius:12px;padding:1.1rem;margin-bottom:.75rem}
+.st.c{background:var(--b-e8f7ee);border-color:var(--l-4caf82);color:var(--t-1a6e42)}
+.st.w{background:var(--b-fdecea);border-color:var(--l-e05c5c);color:var(--t-a61c1c)}
+.st.u{background:var(--b-f0f0f0);border-color:var(--l-cccccc);color:var(--t-666666)}
+.card{background:var(--b-ffffff);border:0.5px solid var(--l-dddddd);border-radius:12px;padding:1.1rem;margin-bottom:.75rem}
 .qmeta{display:flex;align-items:center;gap:6px;margin-bottom:.6rem;flex-wrap:wrap}
-.pill.fq3.active{background:#fff1e0;border-color:#e8a04a;color:#8a4b00}.pill.sort.active{background:#eef4ff;border-color:#7e9fe0;color:#2752a8}.fchip{font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;background:#fff1e0;border:0.5px solid #e8a04a;color:#8a4b00}
-.ychip.unk{background:#f3f3f3;border-color:#c8c8c8;color:#777}
-.ychip{font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;background:#eef4ff;border:0.5px solid #9db8f0;color:#2752a8;font-family:ui-monospace,Menlo,monospace}
-.ctag{font-size:11px;color:#666;background:#f0f0f0;padding:2px 7px;border-radius:99px;border:0.5px solid #ddd}
+.pill.fq3.active{background:var(--b-fff1e0);border-color:var(--l-e8a04a);color:var(--t-8a4b00)}.pill.sort.active{background:var(--b-eef4ff);border-color:var(--l-7e9fe0);color:var(--t-2752a8)}.fchip{font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--b-fff1e0);border:0.5px solid var(--l-e8a04a);color:var(--t-8a4b00)}
+.ychip.unk{background:var(--b-f3f3f3);border-color:var(--l-c8c8c8);color:var(--t-777777)}
+.ychip{font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--b-eef4ff);border:0.5px solid var(--l-9db8f0);color:var(--t-2752a8);font-family:ui-monospace,Menlo,monospace}
+.ctag{font-size:11px;color:var(--t-666666);background:var(--b-f0f0f0);padding:2px 7px;border-radius:99px;border:0.5px solid var(--l-dddddd)}
 .pbadge{font-size:11px;padding:2px 8px;border-radius:99px;border:0.5px solid;margin-left:auto}
-.pbadge.c{background:#e8f7ee;border-color:#4caf82;color:#1a6e42}
-.pbadge.w{background:#fdecea;border-color:#e05c5c;color:#a61c1c}
-.disp{font-size:11px;color:#8a6000;background:#fff8e1;border:0.5px solid #e6c84a;border-radius:8px;padding:3px 9px;display:inline-block;margin-bottom:6px}
+.pbadge.c{background:var(--b-e8f7ee);border-color:var(--l-4caf82);color:var(--t-1a6e42)}
+.pbadge.w{background:var(--b-fdecea);border-color:var(--l-e05c5c);color:var(--t-a61c1c)}
+.disp{font-size:11px;color:var(--t-8a6000);background:var(--b-fff8e1);border:0.5px solid var(--l-e6c84a);border-radius:8px;padding:3px 9px;display:inline-block;margin-bottom:6px}
 .qtext{font-size:14px;line-height:1.6;margin-bottom:.85rem;font-weight:500}
 .opts{display:flex;flex-direction:column;gap:7px;margin-bottom:.75rem}
-.opt{padding:10px 14px;border:2px solid #ddd;border-radius:8px;cursor:pointer;font-size:13px;transition:background .1s,border-color .1s;text-align:left;background:#fff;line-height:1.45;display:flex;align-items:flex-start;gap:8px}
-.opt-l{font-weight:600;min-width:16px;color:#999}
-.opt:hover:not(:disabled){background:#f5f5f5;border-color:#bbb}
-.opt.correct{background:#e8f7ee;border-color:#4caf82;color:#1a6e42;font-weight:500}
-.opt.correct .opt-l{color:#1a6e42}
-.opt.wrong{background:#fdecea;border-color:#e05c5c;color:#a61c1c;font-weight:500}
-.opt.wrong .opt-l{color:#a61c1c}
-.opt.reveal{background:#e8f7ee;border-color:#4caf82;color:#1a6e42}
-.opt.reveal .opt-l{color:#1a6e42}
+.opt{padding:10px 14px;border:2px solid var(--l-dddddd);border-radius:8px;cursor:pointer;font-size:13px;transition:background .1s,border-color .1s;text-align:left;background:var(--b-ffffff);line-height:1.45;display:flex;align-items:flex-start;gap:8px}
+.opt-l{font-weight:600;min-width:16px;color:var(--t-999999)}
+.opt:hover:not(:disabled){background:var(--b-f5f5f5);border-color:var(--l-bbbbbb)}
+.opt.correct{background:var(--b-e8f7ee);border-color:var(--l-4caf82);color:var(--t-1a6e42);font-weight:500}
+.opt.correct .opt-l{color:var(--t-1a6e42)}
+.opt.wrong{background:var(--b-fdecea);border-color:var(--l-e05c5c);color:var(--t-a61c1c);font-weight:500}
+.opt.wrong .opt-l{color:var(--t-a61c1c)}
+.opt.reveal{background:var(--b-e8f7ee);border-color:var(--l-4caf82);color:var(--t-1a6e42)}
+.opt.reveal .opt-l{color:var(--t-1a6e42)}
 .opt:disabled{cursor:default}
 .fi{font-size:15px;margin-left:auto;flex-shrink:0}
 .exp{margin-top:8px}
-.exp-note{font-size:12px;line-height:1.6;padding:8px 11px;background:#f5f5f5;border:0.5px solid #ddd;border-radius:8px 8px 0 0}
-.exp-rl{font-size:12px;line-height:1.65;padding:8px 11px;border:0.5px solid #b8e8cc;border-top:none;border-radius:0 0 8px 8px;background:#f0faf5}
-.exp-rl strong{color:#1a6e42}
-.exp-loading{font-size:12px;color:#888;padding:8px 11px;background:#f5f5f5;border:0.5px solid #ddd;border-radius:0 0 8px 8px;font-style:italic}
+.exp-note{font-size:12px;line-height:1.6;padding:8px 11px;background:var(--b-f5f5f5);border:0.5px solid var(--l-dddddd);border-radius:8px 8px 0 0}
+.exp-rl{font-size:12px;line-height:1.65;padding:8px 11px;border:0.5px solid var(--l-b8e8cc);border-top:none;border-radius:0 0 8px 8px;background:var(--b-f0faf5)}
+.exp-rl strong{color:var(--t-1a6e42)}
+.exp-loading{font-size:12px;color:var(--t-888888);padding:8px 11px;background:var(--b-f5f5f5);border:0.5px solid var(--l-dddddd);border-radius:0 0 8px 8px;font-style:italic}
 .btnrow{display:flex;gap:7px;flex-wrap:wrap}
-.btn{padding:7px 14px;border:0.5px solid #ccc;border-radius:8px;background:#fff;cursor:pointer;font-size:12px;transition:all .15s}
-.btn:hover{background:#f0f0f0}
-.btn.p{background:#111;color:#fff;border-color:#111}
+.btn{padding:7px 14px;border:0.5px solid var(--l-cccccc);border-radius:8px;background:var(--b-ffffff);cursor:pointer;font-size:12px;transition:all .15s}
+.btn:hover{background:var(--b-f0f0f0)}
+.btn.p{background:var(--b-111111);color:var(--t-ffffff);border-color:var(--l-111111)}
 .btn.p:hover{opacity:.85}
-.empty{font-size:13px;color:#888;padding:1rem 0}
+.empty{font-size:13px;color:var(--t-888888);padding:1rem 0}
 .motiv{font-size:12px;font-weight:600;padding:5px 11px;border-radius:var(--border-radius-md);margin-bottom:6px;display:inline-block}
-.motiv-ok{background:#e8f7ee;color:#1a6e42;border:0.5px solid #4caf82}
-.motiv-fail{background:#fdecea;color:#a61c1c;border:0.5px solid #e05c5c}
-.community{margin-top:9px;border-radius:8px;overflow:hidden;border:0.5px solid #ddd;background:#fafafa}
-.comm-title{font-size:11px;color:#888;padding:5px 10px 4px;background:#f5f5f5;border-bottom:0.5px solid #eee;display:flex;justify-content:space-between;align-items:center}
-.comm-row{display:flex;align-items:center;gap:8px;padding:5px 10px;font-size:12px;border-bottom:0.5px solid #f0f0f0}
+.motiv-ok{background:var(--b-e8f7ee);color:var(--t-1a6e42);border:0.5px solid var(--l-4caf82)}
+.motiv-fail{background:var(--b-fdecea);color:var(--t-a61c1c);border:0.5px solid var(--l-e05c5c)}
+.community{margin-top:9px;border-radius:8px;overflow:hidden;border:0.5px solid var(--l-dddddd);background:var(--b-fafafa)}
+.comm-title{font-size:11px;color:var(--t-888888);padding:5px 10px 4px;background:var(--b-f5f5f5);border-bottom:0.5px solid var(--l-eeeeee);display:flex;justify-content:space-between;align-items:center}
+.comm-row{display:flex;align-items:center;gap:8px;padding:5px 10px;font-size:12px;border-bottom:0.5px solid var(--l-f0f0f0)}
 .comm-row:last-child{border-bottom:none}
-.comm-row.correct-row{background:#f0faf5}
-.comm-letter{font-weight:600;min-width:16px;color:#999;font-size:11px}
-.comm-bar-wrap{flex:1;background:#e8e8e8;border-radius:99px;height:7px;overflow:hidden}
+.comm-row.correct-row{background:var(--b-f0faf5)}
+.comm-letter{font-weight:600;min-width:16px;color:var(--t-999999);font-size:11px}
+.comm-bar-wrap{flex:1;background:var(--b-e8e8e8);border-radius:99px;height:7px;overflow:hidden}
 .comm-bar{height:100%;border-radius:99px;transition:width .5s ease}
-.comm-bar.bar-correct{background:#4caf82}
-.comm-bar.bar-other{background:#ccc}
-.comm-pct{font-size:11px;font-weight:500;color:#555;min-width:34px;text-align:right}
-.comm-votes{font-size:10px;color:#bbb;min-width:28px}
-.comm-loading{font-size:11px;color:#aaa;padding:7px 10px}
-.btn-rl{margin-top:2px;padding:5px 12px;border:0.5px solid #4caf82;border-radius:8px;background:#f0faf5;color:#1a6e42;cursor:pointer;font-size:12px;transition:background .15s}
-.btn-rl:hover{background:#e0f4ea}
+.comm-bar.bar-correct{background:var(--b-4caf82)}
+.comm-bar.bar-other{background:var(--b-cccccc)}
+.comm-pct{font-size:11px;font-weight:500;color:var(--t-555555);min-width:34px;text-align:right}
+.comm-votes{font-size:10px;color:var(--t-bbbbbb);min-width:28px}
+.comm-loading{font-size:11px;color:var(--t-aaaaaa);padding:7px 10px}
+.btn-rl{margin-top:2px;padding:5px 12px;border:0.5px solid var(--l-4caf82);border-radius:8px;background:var(--b-f0faf5);color:var(--t-1a6e42);cursor:pointer;font-size:12px;transition:background .15s}
+.btn-rl:hover{background:var(--b-e0f4ea)}
 .exp-rl-wrap{padding:6px 0}
-.rl-label{font-weight:600;color:#1a6e42}
-.rl-cursor{display:inline-block;animation:blink .7s step-end infinite;color:#4caf82;font-weight:bold}
+.rl-label{font-weight:600;color:var(--t-1a6e42)}
+.rl-cursor{display:inline-block;animation:blink .7s step-end infinite;color:var(--t-4caf82);font-weight:bold}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 #rl-text{line-height:1.65}
 </style>
+<style>
+:root{color-scheme:light;--b-111111:#111111;--b-4caf82:#4caf82;--b-cccccc:#cccccc;--b-dbeafe:#dbeafe;--b-dcfce7:#dcfce7;--b-dddddd:#dddddd;--b-e0e0e0:#e0e0e0;--b-e0f2fe:#e0f2fe;--b-e0f4ea:#e0f4ea;--b-e11d48:#e11d48;--b-e8e8e8:#e8e8e8;--b-e8eaff:#e8eaff;--b-e8f7ee:#e8f7ee;--b-ecfdf5:#ecfdf5;--b-ecfeff:#ecfeff;--b-ede9fe:#ede9fe;--b-eeeeee:#eeeeee;--b-eef4ff:#eef4ff;--b-eff6ff:#eff6ff;--b-f0f0f0:#f0f0f0;--b-f0f0ff:#f0f0ff;--b-f0f1ff:#f0f1ff;--b-f0faf5:#f0faf5;--b-f0fdf4:#f0fdf4;--b-f0fdfa:#f0fdfa;--b-f1f5f9:#f1f5f9;--b-f3e8ff:#f3e8ff;--b-f3f3f3:#f3f3f3;--b-f5f3ff:#f5f3ff;--b-f5f5f0:#f5f5f0;--b-f5f5f4:#f5f5f4;--b-f5f5f5:#f5f5f5;--b-f8f8f6:#f8f8f6;--b-f8f8f8:#f8f8f8;--b-fafafa:#fafafa;--b-fce7f3:#fce7f3;--b-fdecea:#fdecea;--b-fdf2f8:#fdf2f8;--b-fdf4ff:#fdf4ff;--b-fee2e2:#fee2e2;--b-fef3c7:#fef3c7;--b-fef9c3:#fef9c3;--b-fefce8:#fefce8;--b-ffdd00:#ffdd00;--b-ffedd5:#ffedd5;--b-fff0f0:#fff0f0;--b-fff1e0:#fff1e0;--b-fff1f2:#fff1f2;--b-fff8e1:#fff8e1;--b-fffbeb:#fffbeb;--b-ffffff:#ffffff;--l-111111:#111111;--l-4caf82:#4caf82;--l-7e9fe0:#7e9fe0;--l-999999:#999999;--l-99f6e4:#99f6e4;--l-9db8f0:#9db8f0;--l-a7f3d0:#a7f3d0;--l-b8e8cc:#b8e8cc;--l-bbbbbb:#bbbbbb;--l-bbf7d0:#bbf7d0;--l-bfdbfe:#bfdbfe;--l-c4b5fd:#c4b5fd;--l-c7caff:#c7caff;--l-c8c8c8:#c8c8c8;--l-cccccc:#cccccc;--l-dddddd:#dddddd;--l-e05c5c:#e05c5c;--l-e2e8f0:#e2e8f0;--l-e6c84a:#e6c84a;--l-e8a04a:#e8a04a;--l-e8e8e8:#e8e8e8;--l-e9d5ff:#e9d5ff;--l-eeeeee:#eeeeee;--l-f0f0f0:#f0f0f0;--l-f5f5f5:#f5f5f5;--l-f9c74f:#f9c74f;--l-fbcfe8:#fbcfe8;--l-fde68a:#fde68a;--l-fecdd3:#fecdd3;--l-ffcccc:#ffcccc;--s-111111:#111111;--s-5865f2:#5865f2;--s-dddddd:#dddddd;--s-eeeeee:#eeeeee;--t-065f46:#065f46;--t-0c4a6e:#0c4a6e;--t-0f766e:#0f766e;--t-111111:#111111;--t-14532d:#14532d;--t-155e75:#155e75;--t-166534:#166534;--t-1a1a1a:#1a1a1a;--t-1a6e42:#1a6e42;--t-1d4ed8:#1d4ed8;--t-1e293b:#1e293b;--t-1e40af:#1e40af;--t-2752a8:#2752a8;--t-333333:#333333;--t-334155:#334155;--t-44403c:#44403c;--t-444444:#444444;--t-4caf82:#4caf82;--t-555555:#555555;--t-5865f2:#5865f2;--t-5b21b6:#5b21b6;--t-666666:#666666;--t-6b21a8:#6b21a8;--t-777777:#777777;--t-78350f:#78350f;--t-7e22ce:#7e22ce;--t-854d0e:#854d0e;--t-888888:#888888;--t-8a4b00:#8a4b00;--t-8a6000:#8a6000;--t-92400e:#92400e;--t-991b1b:#991b1b;--t-999999:#999999;--t-9a3412:#9a3412;--t-9b1c1c:#9b1c1c;--t-9d174d:#9d174d;--t-a61c1c:#a61c1c;--t-aaaaaa:#aaaaaa;--t-b45309:#b45309;--t-bbbbbb:#bbbbbb;--t-be123c:#be123c;--t-c0392b:#c0392b;--t-d81b72:#d81b72;--t-e6a800:#e6a800;--t-ffffff:#ffffff;}
+html.dark{color-scheme:dark;--b-111111:#474e5a;--b-4caf82:#4caf82;--b-cccccc:#5a616b;--b-dbeafe:#172333;--b-dcfce7:#173321;--b-dddddd:#33373f;--b-e0e0e0:#33373f;--b-e0f2fe:#172833;--b-e0f4ea:#173325;--b-e11d48:#e11d48;--b-e8e8e8:#33373f;--b-e8eaff:#171933;--b-e8f7ee:#173322;--b-ecfdf5:#173326;--b-ecfeff:#173233;--b-ede9fe:#1c1733;--b-eeeeee:#33373f;--b-eef4ff:#172133;--b-eff6ff:#172333;--b-f0f0f0:#2a2e36;--b-f0f0ff:#171733;--b-f0f1ff:#171933;--b-f0faf5:#173325;--b-f0fdf4:#173320;--b-f0fdfa:#17332d;--b-f1f5f9:#2a303a;--b-f3e8ff:#241733;--b-f3f3f3:#262a32;--b-f5f3ff:#1c1733;--b-f5f5f0:#15171c;--b-f5f5f4:#272723;--b-f5f5f5:#262a32;--b-f8f8f6:#15171c;--b-f8f8f8:#262a32;--b-fafafa:#22262d;--b-fce7f3:#331727;--b-fdecea:#331a17;--b-fdf2f8:#331726;--b-fdf4ff:#2e1733;--b-fee2e2:#331717;--b-fef3c7:#332d17;--b-fef9c3:#333117;--b-fefce8:#333017;--b-ffdd00:#ffdd00;--b-ffedd5:#332717;--b-fff0f0:#331717;--b-fff1e0:#332617;--b-fff1f2:#331719;--b-fff8e1:#332c17;--b-fffbeb:#332d17;--b-ffffff:#1e2128;--l-111111:#8b919b;--l-4caf82:#4caf82;--l-7e9fe0:#7e9fe0;--l-999999:#7b818b;--l-99f6e4:#317266;--l-9db8f0:#314672;--l-a7f3d0:#317254;--l-b8e8cc:#31724c;--l-bbbbbb:#5a616b;--l-bbf7d0:#317248;--l-bfdbfe:#314e72;--l-c4b5fd:#3f3172;--l-c7caff:#313472;--l-c8c8c8:#444a54;--l-cccccc:#444a54;--l-dddddd:#3a3f48;--l-e05c5c:#e05c5c;--l-e2e8f0:#33373f;--l-e6c84a:#e6c84a;--l-e8a04a:#e8a04a;--l-e8e8e8:#33373f;--l-e9d5ff:#503172;--l-eeeeee:#2c3038;--l-f0f0f0:#2c3038;--l-f5f5f5:#2c3038;--l-f9c74f:#f9c74f;--l-fbcfe8:#723156;--l-fde68a:#726531;--l-fecdd3:#723139;--l-ffcccc:#723131;--s-111111:#474e5a;--s-5865f2:#5865f2;--s-dddddd:#2c3038;--s-eeeeee:#1f2228;--t-065f46:#8beed2;--t-0c4a6e:#8bcaee;--t-0f766e:#8beee7;--t-111111:#e4e6eb;--t-14532d:#94e5b4;--t-155e75:#8fd5eb;--t-166534:#92e7b2;--t-1a1a1a:#e4e6eb;--t-1a6e42:#94e6bb;--t-1d4ed8:#8ba5ee;--t-1e293b:#9fb5db;--t-1e40af:#8ea4ec;--t-2752a8:#93afe6;--t-333333:#d5d8de;--t-334155:#cbd5e1;--t-44403c:#dbbd9f;--t-444444:#c8ccd3;--t-4caf82:#9fdbbf;--t-555555:#b9bec6;--t-5865f2:#8b93ee;--t-5b21b6:#b38feb;--t-666666:#aeb3bc;--t-6b21a8:#c190e9;--t-777777:#a4aab3;--t-78350f:#eeaf8b;--t-7e22ce:#c08dec;--t-854d0e:#eec08b;--t-888888:#9ca2ac;--t-8a4b00:#eec18b;--t-8a6000:#eed08b;--t-92400e:#eeb18b;--t-991b1b:#eb8e8e;--t-999999:#949aa5;--t-9a3412:#eea48b;--t-9b1c1c:#eb8f8f;--t-9d174d:#ee8bb3;--t-a61c1c:#ec8e8e;--t-aaaaaa:#8d939e;--t-b45309:#eeb68b;--t-bbbbbb:#868c97;--t-be123c:#ee8ba3;--t-c0392b:#e79b93;--t-d81b72:#ee8bb9;--t-e6a800:#eed48b;--t-ffffff:#ffffff;}
+:root{--rooster:rgba(0,0,0,.03)}
+html.dark{--rooster:rgba(255,255,255,.035)}
+html.dark .freq-fill,html.dark .freq-f{background:#9aa0a6}
+html.dark .card:not(.x){border-color:#33373f}
+html.dark .sbar{background:#33373f}
+.hdr,.header,#longcase-content>div:first-child{padding-right:54px!important}
+.theme-toggle{position:fixed;top:5px;right:.7rem;z-index:60;width:34px;height:34px;border-radius:50%;border:1px solid var(--l-dddddd);background:var(--b-ffffff);cursor:pointer;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+</style>
+<script>/* licht/donker: één keuze voor alle pagina's */
+(function(){
+  var L='#f8f8f6',D='#15171c',root=document.documentElement;
+  function get(){try{var s=localStorage.getItem('gke_theme')||localStorage.getItem('huisartsenproef_theme')||localStorage.getItem('vkr_theme');if(s)return s==='dark'}catch(e){}
+    return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
+  function show(d){
+    root.classList.toggle('dark',d);root.style.background=d?D:L;
+    if(document.body)document.body.classList.toggle('dark',d);
+    document.querySelector('meta[name="theme-color"]').content=d?D:L;
+    var b=document.getElementById('themeToggle');if(b)b.textContent=d?'☀️':'🌙';
+  }
+  window.toggleTheme=function(){var d=!root.classList.contains('dark');try{localStorage.setItem('gke_theme',d?'dark':'light')}catch(e){}show(d)};
+  show(get());
+  document.addEventListener('DOMContentLoaded',function(){show(get())});
+  addEventListener('pageshow',function(e){if(e.persisted)show(get())});
+})()</script>
 </head>
 <body>
 
-<div id="main-menu" style="display:block;min-height:100vh;background:#f8f8f6;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;width:100%">
+<button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Licht / donker" aria-label="Wissel tussen licht en donker">🌙</button>
+<div id="main-menu" style="display:block;min-height:100vh;background:var(--b-f8f8f6);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;position:relative;overflow:hidden;font-family:Inter,system-ui,sans-serif;box-sizing:border-box;width:100%">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=VT323&family=Inter:wght@300;400;500;600&family=Caveat:wght@700&display=swap');
-#main-menu::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.03) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+#main-menu::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--rooster) 1px,transparent 1px),linear-gradient(90deg,var(--rooster) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
 .px{position:absolute;border-radius:2px;animation:floatPx linear infinite;opacity:0}
 @keyframes floatPx{0%{transform:translateY(110vh) rotate(0deg);opacity:0}10%{opacity:.7}90%{opacity:.4}100%{transform:translateY(-10vh) rotate(180deg);opacity:0}}
 @keyframes bob{0%,100%{transform:translateY(0px)}50%{transform:translateY(-6px)}}
-.mm-card{background:#fff;border:1.5px solid #e8e8e8;border-radius:12px;padding:.85rem 1.1rem;cursor:pointer;transition:all .18s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:11px;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.06);width:100%;box-sizing:border-box}
-.mm-card:hover{border-color:#111;box-shadow:4px 4px 0 #111;transform:translate(-2px,-2px)}
+.mm-card{background:var(--b-ffffff);border:1.5px solid var(--l-e8e8e8);border-radius:12px;padding:.85rem 1.1rem;cursor:pointer;transition:all .18s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;gap:11px;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.06);width:100%;box-sizing:border-box}
+.mm-card:hover{border-color:var(--l-111111);box-shadow:4px 4px 0 var(--s-111111);transform:translate(-2px,-2px)}
 .mm-card.soon{opacity:.5;cursor:not-allowed}
-.mm-card.soon:hover{border-color:#e8e8e8;box-shadow:0 1px 3px rgba(0,0,0,.06);transform:none}
+.mm-card.soon:hover{border-color:var(--l-e8e8e8);box-shadow:0 1px 3px rgba(0,0,0,.06);transform:none}
 .mm-card-icon{font-size:22px;min-width:32px;text-align:center}
-.mm-card-text h3{font-size:13px;font-weight:600;color:#111;margin-bottom:1px;font-family:Inter,sans-serif}
-.mm-card-text p{font-size:11px;color:#999;line-height:1.4;font-family:Inter,sans-serif}
-.mm-card-arrow{margin-left:auto;font-family:'VT323',monospace;font-size:20px;color:#111;opacity:0;transition:opacity .15s,transform .15s;transform:translateX(-4px)}
+.mm-card-text h3{font-size:13px;font-weight:600;color:var(--t-111111);margin-bottom:1px;font-family:Inter,sans-serif}
+.mm-card-text p{font-size:11px;color:var(--t-999999);line-height:1.4;font-family:Inter,sans-serif}
+.mm-card-arrow{margin-left:auto;font-family:'VT323',monospace;font-size:20px;color:var(--t-111111);opacity:0;transition:opacity .15s,transform .15s;transform:translateX(-4px)}
 .mm-card:hover .mm-card-arrow{opacity:1;transform:translateX(0)}
-.mm-card-badge{font-family:'VT323',monospace;font-size:12px;letter-spacing:1px;background:#111;color:#fff;border-radius:4px;padding:1px 7px;position:absolute;top:8px;right:10px}
-.mm-card-badge.soon-badge{background:#f0f0f0;color:#bbb}
+.mm-card-badge{font-family:'VT323',monospace;font-size:12px;letter-spacing:1px;background:var(--b-111111);color:var(--t-ffffff);border-radius:4px;padding:1px 7px;position:absolute;top:8px;right:10px}
+.mm-card-badge.soon-badge{background:var(--b-f0f0f0);color:var(--t-bbbbbb)}
 .mm-note{position:absolute;right:calc(100% + 4px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:4px;text-decoration:none}
-.mm-note-txt{display:block;width:118px;transform:rotate(-3deg);font-family:Caveat,'Segoe Print','Bradley Hand','Comic Sans MS',cursive;font-weight:700;font-size:14px;line-height:1.05;color:#5865f2;text-align:center}
-.mm-note-txt b{color:#d81b72}
+.mm-note-txt{display:block;width:118px;transform:rotate(-3deg);font-family:Caveat,'Segoe Print','Bradley Hand','Comic Sans MS',cursive;font-weight:700;font-size:14px;line-height:1.05;color:var(--t-5865f2);text-align:center}
+.mm-note-txt b{color:var(--t-d81b72)}
 .mm-note:hover .mm-note-txt{text-decoration:underline}
 .mm-note svg{flex:none;overflow:visible}
 .mm-note .a-down{display:none}
 @media(max-width:660px){.mm-bar{flex-wrap:wrap;justify-content:center}.mm-note{position:relative;right:auto;top:auto;transform:none;flex:0 0 100%;flex-direction:column;gap:2px;margin-bottom:-10px}.mm-note-txt{width:auto;max-width:230px;font-size:15px}.mm-note .a-side{display:none}.mm-note .a-down{display:block;margin-right:110px}}
-.mm-discord-icon{width:52px;height:52px;background:#f0f1ff;border:1.5px solid #c7caff;border-radius:12px;display:flex;align-items:center;justify-content:center;transition:all .15s}
-.mm-discord:hover .mm-discord-icon{background:#e8eaff;box-shadow:3px 3px 0 #5865f2;transform:translate(-1px,-1px)}
+.mm-discord-icon{width:52px;height:52px;background:var(--b-f0f1ff);border:1.5px solid var(--l-c7caff);border-radius:12px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.mm-discord:hover .mm-discord-icon{background:var(--b-e8eaff);box-shadow:3px 3px 0 var(--s-5865f2);transform:translate(-1px,-1px)}
 </style>
 
 <!-- Floating pixels -->
 <script>
 (function(){
-  const colors=['#ddd','#eee','#e8e8e8','#ccc','#f0f0f0'];
+  const colors=['var(--b-dddddd)','var(--b-eeeeee)','var(--b-e8e8e8)','var(--b-cccccc)','var(--b-f0f0f0)'];
   const sizes=[4,6,8,4,6];
   for(let i=0;i<18;i++){
     const el=document.createElement('div');
@@ -148,10 +176,10 @@ select{font-size:12px;padding:4px 8px;border:0.5px solid #ccc;border-radius:8px;
 
 <!-- Title block - all inline styles to guarantee centering -->
 <div style="text-align:center;width:100%;max-width:500px;margin:0 auto 2rem auto;position:relative;z-index:2">
-  <div style="font-family:'VT323',monospace;font-size:15px;letter-spacing:4px;color:#aaa;text-transform:uppercase;margin-bottom:.4rem;animation:bob 3s ease-in-out infinite;display:block">▸ medische voorbereiding ◂</div>
-  <div style="font-family:'VT323',monospace;font-size:58px;color:#111;line-height:1;letter-spacing:2px;text-shadow:3px 3px 0 #ddd,6px 6px 0 #eee;animation:bob 3s ease-in-out infinite;animation-delay:.15s;display:block">VOORBEREIDING<br>GKE 2026</div>
-  <div style="font-family:Inter,sans-serif;font-size:13px;color:#888;font-weight:300;margin-top:.6rem;letter-spacing:.5px;animation:bob 3s ease-in-out infinite;animation-delay:.3s;display:block">500+ examenvragen · community statistieken</div>
-  <div style="font-family:Inter,sans-serif;font-size:11px;color:#bbb;margin-top:.3rem;letter-spacing:1px;animation:bob 3s ease-in-out infinite;animation-delay:.45s;display:block">door Ravi Dobbelaere</div>
+  <div style="font-family:'VT323',monospace;font-size:15px;letter-spacing:4px;color:var(--t-aaaaaa);text-transform:uppercase;margin-bottom:.4rem;animation:bob 3s ease-in-out infinite;display:block">▸ medische voorbereiding ◂</div>
+  <div style="font-family:'VT323',monospace;font-size:58px;color:var(--t-111111);line-height:1;letter-spacing:2px;text-shadow:3px 3px 0 var(--s-dddddd),6px 6px 0 var(--s-eeeeee);animation:bob 3s ease-in-out infinite;animation-delay:.15s;display:block">VOORBEREIDING<br>GKE 2026</div>
+  <div style="font-family:Inter,sans-serif;font-size:13px;color:var(--t-888888);font-weight:300;margin-top:.6rem;letter-spacing:.5px;animation:bob 3s ease-in-out infinite;animation-delay:.3s;display:block">500+ examenvragen · community statistieken</div>
+  <div style="font-family:Inter,sans-serif;font-size:11px;color:var(--t-bbbbbb);margin-top:.3rem;letter-spacing:1px;animation:bob 3s ease-in-out infinite;animation-delay:.45s;display:block">door Ravi Dobbelaere</div>
 </div>
 
 <!-- Cards -->
@@ -213,19 +241,19 @@ select{font-size:12px;padding:4px 8px;border:0.5px solid #ccc;border-radius:8px;
 </div>
 
 <!-- Notice -->
-<div style="font-size:11px;color:#aaa;text-align:center;max-width:420px;line-height:1.8;margin:0 auto .8rem auto;position:relative;z-index:2;font-family:Inter,sans-serif">
-  <span id="stats-tip" style="display:none"><strong style="color:#888">💡 Tip:</strong> Na elke MCQ-vraag zie je hoe iedereen antwoordde. Enkel het gekozen antwoord wordt anoniem geteld.<br></span><script>if(window.GKE_STATS&&GKE_STATS.url&&GKE_STATS.key)document.getElementById('stats-tip').style.display=''</script>
+<div style="font-size:11px;color:var(--t-aaaaaa);text-align:center;max-width:420px;line-height:1.8;margin:0 auto .8rem auto;position:relative;z-index:2;font-family:Inter,sans-serif">
+  <span id="stats-tip" style="display:none"><strong style="color:var(--t-888888)">💡 Tip:</strong> Na elke MCQ-vraag zie je hoe iedereen antwoordde. Enkel het gekozen antwoord wordt anoniem geteld.<br></span><script>if(window.GKE_STATS&&GKE_STATS.url&&GKE_STATS.key)document.getElementById('stats-tip').style.display=''</script>
   Veel succes! Voor fouten of aanpassingen stuur gerust een berichtje.
 </div>
-<div style="font-size:10px;background:#fff8e1;border:1px solid #f9c74f;border-radius:8px;padding:7px 14px;max-width:420px;line-height:1.7;margin:0 auto 1.1rem auto;position:relative;z-index:2;color:#78350f;font-family:Inter,sans-serif;text-align:center">
+<div style="font-size:10px;background:var(--b-fff8e1);border:1px solid var(--l-f9c74f);border-radius:8px;padding:7px 14px;max-width:420px;line-height:1.7;margin:0 auto 1.1rem auto;position:relative;z-index:2;color:var(--t-78350f);font-family:Inter,sans-serif;text-align:center">
   <strong>&#9888;&#65039; Disclaimer</strong><br>
   Alle informatie is afkomstig van de gedeelde Drive en studentenreconstructies. Je blijft <strong>zelf verantwoordelijk</strong> voor het verwerken van de cursusleerstof en het <strong>dubbelchecken van antwoorden</strong>. Fouten zijn mogelijk &mdash; gebruik op eigen risico.
 </div>
 
 <!-- Installeren als app -->
 <div id="inst" style="display:none;width:100%;max-width:420px;margin:0 auto 1.3rem;position:relative;z-index:2;font-family:Inter,sans-serif;text-align:center">
-  <button id="inst-b" style="font:600 13px Inter,sans-serif;color:#fff;background:#e11d48;border:2px solid #111;border-radius:10px;box-shadow:3px 3px 0 #111;padding:10px 18px;cursor:pointer">📲 Installeer als app</button>
-  <div id="inst-t" role="status" style="display:none;text-align:left;font-size:13px;line-height:1.6;color:#333;background:#fff;border:1px solid #ddd;border-radius:10px;padding:10px 14px;margin-top:12px"></div>
+  <button id="inst-b" style="font:600 13px Inter,sans-serif;color:var(--t-ffffff);background:var(--b-e11d48);border:2px solid var(--l-111111);border-radius:10px;box-shadow:3px 3px 0 var(--s-111111);padding:10px 18px;cursor:pointer">📲 Installeer als app</button>
+  <div id="inst-t" role="status" style="display:none;text-align:left;font-size:13px;line-height:1.6;color:var(--t-333333);background:var(--b-ffffff);border:1px solid var(--l-dddddd);border-radius:10px;padding:10px 14px;margin-top:12px"></div>
 </div>
 <script>(function(){
   var ua=navigator.userAgent,box=document.getElementById('inst'),tx=document.getElementById('inst-t'),ask=null,busy=false;
@@ -247,7 +275,7 @@ select{font-size:12px;padding:4px 8px;border:0.5px solid #ccc;border-radius:8px;
   function help(){
     var b=ios?'Safari':'Chrome';
     tx.innerHTML=(inapp?'<b>Open deze pagina eerst in '+b+'.</b> Tik op het menu (⋯ of ⋮) en kies <b>Openen in browser</b>. Daarna:<br>':'')+
-      (ios?'1. Tik op <b>Deel</b> (vierkantje met pijl omhoog, soms achter ⋯).<br>2. Kies <b>Zet op beginscherm</b>.<br>3. Tik op <b>Voeg toe</b>.<br><span style="color:#777">Je voortgang uit de browser gaat niet mee: in de app begin je opnieuw.</span>'
+      (ios?'1. Tik op <b>Deel</b> (vierkantje met pijl omhoog, soms achter ⋯).<br>2. Kies <b>Zet op beginscherm</b>.<br>3. Tik op <b>Voeg toe</b>.<br><span style="color:var(--t-777777)">Je voortgang uit de browser gaat niet mee: in de app begin je opnieuw.</span>'
           :'1. Tik op het menu <b>⋮</b> van je browser.<br>2. Kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.');
     tx.style.display='block';
   };
@@ -266,26 +294,26 @@ select{font-size:12px;padding:4px 8px;border:0.5px solid #ccc;border-radius:8px;
         <path d="M60.1 4.9A58.6 58.6 0 0 0 45.5.4a.2.2 0 0 0-.2.1 40.8 40.8 0 0 0-1.8 3.7 54.1 54.1 0 0 0-16.2 0A37.8 37.8 0 0 0 25.4.5a.2.2 0 0 0-.2-.1A58.5 58.5 0 0 0 10.6 4.9a.2.2 0 0 0-.1.1C1.6 17.8-.9 30.4.3 42.8a.2.2 0 0 0 .1.2 58.9 58.9 0 0 0 17.7 8.9.2.2 0 0 0 .2-.1 42 42 0 0 0 3.6-5.9.2.2 0 0 0-.1-.3 38.8 38.8 0 0 1-5.5-2.6.2.2 0 0 1 0-.4l1.1-.8a.2.2 0 0 1 .2 0c11.5 5.3 24 5.3 35.4 0a.2.2 0 0 1 .2 0l1.1.8a.2.2 0 0 1 0 .4 36.1 36.1 0 0 1-5.5 2.6.2.2 0 0 0-.1.3 47.1 47.1 0 0 0 3.6 5.9.2.2 0 0 0 .2.1 58.7 58.7 0 0 0 17.8-8.9.2.2 0 0 0 .1-.2c1.5-14.9-2.4-27.4-10.3-38.8a.2.2 0 0 0-.1-.1ZM23.7 35.2c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1c3.6 0 6.5 3.2 6.4 7.1 0 3.9-2.8 7.1-6.4 7.1Zm23.7 0c-3.5 0-6.4-3.2-6.4-7.1s2.8-7.1 6.4-7.1c3.6 0 6.5 3.2 6.4 7.1 0 3.9-2.8 7.1-6.4 7.1Z" fill="#5865F2"/>
       </svg>
     </div>
-    <div style="font-family:'VT323',monospace;font-size:13px;color:#5865f2;letter-spacing:1px">▸ JOIN DISCORD ◂</div>
+    <div style="font-family:'VT323',monospace;font-size:13px;color:var(--t-5865f2);letter-spacing:1px">▸ JOIN DISCORD ◂</div>
   </a>
-  <div style="width:1px;height:55px;background:#e8e8e8"></div>
+  <div style="width:1px;height:55px;background:var(--b-e8e8e8)"></div>
   <a href="koffie.html" style="display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;text-decoration:none;transition:transform .15s" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-    <div style="width:44px;height:44px;border-radius:12px;background:#ffdd00;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.12)">
+    <div style="width:44px;height:44px;border-radius:12px;background:var(--b-ffdd00);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.12)">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="#fff"/>
         <path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/>
         <path d="M8 3.5c0 1-.8 1.5-.8 2.5M11 3.5c0 1-.8 1.5-.8 2.5M14 3.5c0 1-.8 1.5-.8 2.5"/>
       </svg>
     </div>
-    <div style="font-family:'VT323',monospace;font-size:13px;color:#b45309;letter-spacing:1px">▸ BUY ME A COFFEE ◂</div>
+    <div style="font-family:'VT323',monospace;font-size:13px;color:var(--t-b45309);letter-spacing:1px">▸ BUY ME A COFFEE ◂</div>
   </a>
 </div>
 
 </div>
 
-<div id="app-content" style="display:none;min-height:100vh;background:#f8f8f6">
+<div id="app-content" style="display:none;min-height:100vh;background:var(--b-f8f8f6)">
   <div style="padding:.6rem 1rem 0;max-width:720px;margin:0 auto">
-    <button onclick="backToMenu()" style="font-size:11px;color:#4caf82;background:none;border:none;cursor:pointer;padding:0;margin-bottom:.3rem">← Terug naar menu</button>
+    <button onclick="backToMenu()" style="font-size:11px;color:var(--t-4caf82);background:none;border:none;cursor:pointer;padding:0;margin-bottom:.3rem">← Terug naar menu</button>
   </div>
 <div class="wrap">
 <h1>GKE MCQ Oefenbank</h1>
@@ -396,7 +424,7 @@ function renderCommunityStats(result, correctIdx, opts) {
   const label = cloud
     ? '&#128101; Hoe iedereen antwoordde &mdash; ' + total + ' antwoorden'
     : '&#128202; Jouw statistieken &mdash; ' + total + ' antwoorden';
-  const badge = cloud ? '' : '<span style="font-size:10px;color:#e6a800">lokaal</span>';
+  const badge = cloud ? '' : '<span style="font-size:10px;color:var(--t-e6a800)">lokaal</span>';
   let html = '<div class="community"><div class="comm-title"><span>' + label + '</span>' + badge + '</div>';
   opts.forEach((_, i) => {
     const v = votes[i] || 0;
@@ -975,7 +1003,7 @@ function render(){
   const prevBadge=prev==='correct'?'<span class="pbadge c">✓ eerder juist</span>':
                   prev==='wrong'?'<span class="pbadge w">✗ eerder fout</span>':'';
   const disp=q.d?'<div class="disp">! Meerdere antwoorden verdedigd in het examen</div>':'';
-  let html=`<div class="card"><div class="qmeta">${nYrs(q)>=2?'<span class="fchip" title="Deze vraag kwam op '+nYrs(q)+' examens">'+nYrs(q)+' examens</span>':''}${(q.yrs&&q.yrs.length)?q.yrs.map(y=>'<span class="ychip" title="Gevraagd op het examen van '+y+'">'+y+'</span>').join(''):'<span class="ychip unk" title="Niet teruggevonden in de examenreconstructies 2018–2026">jaar onbekend</span>'}<span class="ctag">${q.c}</span>${q.img?'<span class="ctag" style="background:#fff8e1;border-color:#f9c74f;color:#8a6000">📷 Foto</span>':''}${prevBadge}</div>${disp}${q.img?'<div style="text-align:center;margin:.5rem 0 .7rem"><img src="'+q.img+'" style="max-width:100%;max-height:260px;border-radius:8px;border:1px solid #eee;object-fit:contain" alt="Examenfoto"></div>':''}<p class="qtext">${q.q}</p><div class="opts" id="opts">`;
+  let html=`<div class="card"><div class="qmeta">${nYrs(q)>=2?'<span class="fchip" title="Deze vraag kwam op '+nYrs(q)+' examens">'+nYrs(q)+' examens</span>':''}${(q.yrs&&q.yrs.length)?q.yrs.map(y=>'<span class="ychip" title="Gevraagd op het examen van '+y+'">'+y+'</span>').join(''):'<span class="ychip unk" title="Niet teruggevonden in de examenreconstructies 2018–2026">jaar onbekend</span>'}<span class="ctag">${q.c}</span>${q.img?'<span class="ctag" style="background:var(--b-fff8e1);border-color:var(--l-f9c74f);color:var(--t-8a6000)">📷 Foto</span>':''}${prevBadge}</div>${disp}${q.img?'<div style="text-align:center;margin:.5rem 0 .7rem"><img src="'+q.img+'" style="max-width:100%;max-height:260px;border-radius:8px;border:1px solid var(--l-eeeeee);object-fit:contain" alt="Examenfoto"></div>':''}<p class="qtext">${q.q}</p><div class="opts" id="opts">`;
   q.o.forEach((o,i)=>html+=`<button class="opt" data-i="${i}" onclick="sel(this)">`+
     `<span class="opt-l">${LETTERS[i]}.</span>${o}</button>`);
   html+=`</div><div id="na"></div></div>`;
@@ -1117,53 +1145,53 @@ function showMenu() {
 
 </script>
 </div><!-- /app-content -->
-<div id="stations-content" style="display:none;min-height:100vh;background:#f8f8f6">
+<div id="stations-content" style="display:none;min-height:100vh;background:var(--b-f8f8f6)">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;background:#f8f8f6;color:#111;font-size:14px}
-.hdr{padding:.75rem 1.1rem;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50}
-.back-btn{font-size:11px;color:#888;background:none;border:none;cursor:pointer;padding:0}
-.back-btn:hover{color:#111}
+body{font-family:Inter,system-ui,sans-serif;background:var(--b-f8f8f6);color:var(--t-111111);font-size:14px}
+.hdr{padding:.75rem 1.1rem;background:var(--b-ffffff);border-bottom:1px solid var(--l-eeeeee);display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50}
+.back-btn{font-size:11px;color:var(--t-888888);background:none;border:none;cursor:pointer;padding:0}
+.back-btn:hover{color:var(--t-111111)}
 h1{font-size:15px;font-weight:600}
-h1 small{font-weight:400;color:#999;font-size:11px;margin-left:6px}
+h1 small{font-weight:400;color:var(--t-999999);font-size:11px;margin-left:6px}
 /* Station list */
 .station-list{padding:1rem 1.1rem;max-width:680px;margin:0 auto}
-.station-item{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:.9rem 1rem;margin-bottom:8px;cursor:pointer;transition:all .15s;display:flex;align-items:flex-start;gap:10px}
-.station-item:hover{border-color:#111;box-shadow:3px 3px 0 #111;transform:translate(-1px,-1px)}
+.station-item{background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:12px;padding:.9rem 1rem;margin-bottom:8px;cursor:pointer;transition:all .15s;display:flex;align-items:flex-start;gap:10px}
+.station-item:hover{border-color:var(--l-111111);box-shadow:3px 3px 0 var(--s-111111);transform:translate(-1px,-1px)}
 .st-left{min-width:42px;text-align:center}
 .st-icon{font-size:22px;display:block;margin-bottom:2px}
-.st-freq{font-size:10px;color:#fff;background:#111;border-radius:99px;padding:1px 6px;font-weight:600;white-space:nowrap;display:inline-block}
+.st-freq{font-size:10px;color:var(--t-ffffff);background:var(--b-111111);border-radius:99px;padding:1px 6px;font-weight:600;white-space:nowrap;display:inline-block}
 .st-main{flex:1}
 .st-name{font-size:14px;font-weight:600;margin-bottom:2px}
 .st-years{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:4px}
-.yr{font-size:9px;padding:1px 5px;border-radius:3px;background:#f5f5f5;color:#888;font-family:monospace;border:1px solid #eee}
-.st-clip{font-size:11px;color:#888;line-height:1.5}
-.freq-bar{height:3px;border-radius:2px;background:#eee;margin-top:6px}
-.freq-fill{height:100%;border-radius:2px;background:#111}
+.yr{font-size:9px;padding:1px 5px;border-radius:3px;background:var(--b-f5f5f5);color:var(--t-888888);font-family:monospace;border:1px solid var(--l-eeeeee)}
+.st-clip{font-size:11px;color:var(--t-888888);line-height:1.5}
+.freq-bar{height:3px;border-radius:2px;background:var(--b-eeeeee);margin-top:6px}
+.freq-fill{height:100%;border-radius:2px;background:var(--b-111111)}
 /* Detail panel */
-.detail{display:none;position:fixed;inset:0;background:#f8f8f6;z-index:100;overflow-y:auto}
+.detail{display:none;position:fixed;inset:0;background:var(--b-f8f8f6);z-index:100;overflow-y:auto}
 .detail.open{display:block}
-.detail-hdr{padding:.75rem 1.1rem;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
+.detail-hdr{padding:.75rem 1.1rem;background:var(--b-ffffff);border-bottom:1px solid var(--l-eeeeee);display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10}
 .detail-hdr h2{font-size:15px;font-weight:600}
 .detail-body{max-width:700px;margin:0 auto;padding:1rem 1.1rem}
 /* Casus cards */
-.casus{background:#fff;border:1px solid #e8e8e8;border-radius:11px;padding:.9rem;margin-bottom:8px}
+.casus{background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:11px;padding:.9rem;margin-bottom:8px}
 .casus-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:.5rem}
 .casus-title{font-size:13px;font-weight:600;line-height:1.3}
-.casus-yr{font-size:10px;color:#888;font-family:monospace;background:#f5f5f5;padding:2px 7px;border-radius:4px;flex-shrink:0}
-.casus-body{font-size:12px;line-height:1.7;color:#444}
+.casus-yr{font-size:10px;color:var(--t-888888);font-family:monospace;background:var(--b-f5f5f5);padding:2px 7px;border-radius:4px;flex-shrink:0}
+.casus-body{font-size:12px;line-height:1.7;color:var(--t-444444)}
 .casus-body ul{padding-left:1.1rem;margin-top:.3rem}
 .casus-body li{margin-bottom:2px}
-.casus-body li strong{color:#111}
-.vraag-box{background:#fffbeb;border:1px solid #fde68a;border-radius:7px;padding:.5rem .75rem;margin-top:.5rem;font-size:11px;color:#78350f;line-height:1.65}
+.casus-body li strong{color:var(--t-111111)}
+.vraag-box{background:var(--b-fffbeb);border:1px solid var(--l-fde68a);border-radius:7px;padding:.5rem .75rem;margin-top:.5rem;font-size:11px;color:var(--t-78350f);line-height:1.65}
 .vraag-box strong{display:block;margin-bottom:2px;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
-.tip-box{background:#f0faf5;border:1px solid #b8e8cc;border-radius:7px;padding:.5rem .75rem;margin-top:.5rem;font-size:11px;color:#1a6e42;line-height:1.65}
-.warn-box{background:#fff0f0;border:1px solid #fcc;border-radius:7px;padding:.5rem .75rem;margin-top:.5rem;font-size:11px;color:#9b1c1c;line-height:1.65}
-.sec-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#aaa;margin:1rem 0 .4rem;display:flex;align-items:center;gap:6px}
-.sec-title::after{content:'';flex:1;height:1px;background:#eee}
+.tip-box{background:var(--b-f0faf5);border:1px solid var(--l-b8e8cc);border-radius:7px;padding:.5rem .75rem;margin-top:.5rem;font-size:11px;color:var(--t-1a6e42);line-height:1.65}
+.warn-box{background:var(--b-fff0f0);border:1px solid var(--l-ffcccc);border-radius:7px;padding:.5rem .75rem;margin-top:.5rem;font-size:11px;color:var(--t-9b1c1c);line-height:1.65}
+.sec-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--t-aaaaaa);margin:1rem 0 .4rem;display:flex;align-items:center;gap:6px}
+.sec-title::after{content:'';flex:1;height:1px;background:var(--b-eeeeee)}
 .step-list{list-style:none;padding:0;counter-reset:s}
-.step-list li{counter-increment:s;padding:.3rem 0 .3rem 2rem;border-bottom:1px solid #f5f5f5;font-size:12px;color:#333;line-height:1.6;position:relative}
-.step-list li::before{content:counter(s);position:absolute;left:0;top:.3rem;width:18px;height:18px;background:#111;color:#fff;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:18px;text-align:center}
+.step-list li{counter-increment:s;padding:.3rem 0 .3rem 2rem;border-bottom:1px solid var(--l-f5f5f5);font-size:12px;color:var(--t-333333);line-height:1.6;position:relative}
+.step-list li::before{content:counter(s);position:absolute;left:0;top:.3rem;width:18px;height:18px;background:var(--b-111111);color:var(--t-ffffff);border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:18px;text-align:center}
 .step-list li:last-child{border-bottom:none}
 </style>
 <div class="hdr">
@@ -1246,93 +1274,93 @@ renderList();
 </script>
 
 </div>
-<div id="osce-content" style="display:none;min-height:100vh;background:#f8f8f6">
+<div id="osce-content" style="display:none;min-height:100vh;background:var(--b-f8f8f6)">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,system-ui,sans-serif;background:#f8f8f6;color:#111;font-size:14px}
-.header{padding:.8rem 1.2rem;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50}
-.back{font-size:11px;color:#888;background:none;border:none;cursor:pointer;padding:0}
-.back:hover{color:#111}
+body{font-family:Inter,system-ui,sans-serif;background:var(--b-f8f8f6);color:var(--t-111111);font-size:14px}
+.header{padding:.8rem 1.2rem;background:var(--b-ffffff);border-bottom:1px solid var(--l-eeeeee);display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50}
+.back{font-size:11px;color:var(--t-888888);background:none;border:none;cursor:pointer;padding:0}
+.back:hover{color:var(--t-111111)}
 h1{font-size:15px;font-weight:600}
-h1 small{font-weight:400;color:#999;font-size:11px;margin-left:6px}
-.tabs{display:flex;gap:3px;padding:.7rem 1.2rem .3rem;background:#fff;border-bottom:1px solid #eee;overflow-x:auto}
-.tab{padding:5px 13px;border-radius:20px;border:1px solid #e8e8e8;font-size:12px;cursor:pointer;color:#888;white-space:nowrap;background:#fff;transition:all .12s}
-.tab.on{background:#111;color:#fff;border-color:#111}
+h1 small{font-weight:400;color:var(--t-999999);font-size:11px;margin-left:6px}
+.tabs{display:flex;gap:3px;padding:.7rem 1.2rem .3rem;background:var(--b-ffffff);border-bottom:1px solid var(--l-eeeeee);overflow-x:auto}
+.tab{padding:5px 13px;border-radius:20px;border:1px solid var(--l-e8e8e8);font-size:12px;cursor:pointer;color:var(--t-888888);white-space:nowrap;background:var(--b-ffffff);transition:all .12s}
+.tab.on{background:var(--b-111111);color:var(--t-ffffff);border-color:var(--l-111111)}
 .main{padding:1rem 1.2rem;max-width:960px;margin:0 auto}
 /* Search */
 .sbox{position:relative;margin-bottom:.8rem}
-.sbox input{width:100%;padding:7px 10px 7px 30px;border:1px solid #e8e8e8;border-radius:8px;font-size:12px;background:#fff;outline:none}
-.sbox input:focus{border-color:#111}
+.sbox input{width:100%;padding:7px 10px 7px 30px;border:1px solid var(--l-e8e8e8);border-radius:8px;font-size:12px;background:var(--b-ffffff);outline:none}
+.sbox input:focus{border-color:var(--l-111111)}
 .sbox::before{content:"🔍";position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:11px}
 /* Grid */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
-.card{background:#fff;border:1px solid #e8e8e8;border-radius:11px;padding:.85rem;cursor:pointer;transition:all .15s;position:relative}
-.card:hover{border-color:#111;box-shadow:3px 3px 0 #111;transform:translate(-1px,-1px)}
+.card{background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:11px;padding:.85rem;cursor:pointer;transition:all .15s;position:relative}
+.card:hover{border-color:var(--l-111111);box-shadow:3px 3px 0 var(--s-111111);transform:translate(-1px,-1px)}
 .card-head{display:flex;gap:8px;align-items:flex-start;margin-bottom:.4rem}
 .card-icon{font-size:20px;min-width:26px}
 .card-name{font-size:13px;font-weight:600;line-height:1.3}
-.card-dx{font-size:11px;color:#4caf82;font-weight:500;margin-top:1px}
-.card-clip{font-size:11px;color:#777;line-height:1.5;margin-bottom:.4rem}
+.card-dx{font-size:11px;color:var(--t-4caf82);font-weight:500;margin-top:1px}
+.card-clip{font-size:11px;color:var(--t-777777);line-height:1.5;margin-bottom:.4rem}
 .card-tags{display:flex;gap:3px;flex-wrap:wrap}
-.tag{font-size:10px;padding:1px 7px;border-radius:99px;background:#f5f5f5;border:1px solid #eee;color:#666}
-.yrs{position:absolute;top:7px;right:8px;font-size:9px;color:#bbb;font-family:monospace}
-.freq{height:4px;border-radius:2px;background:#eee;margin-top:5px}
-.freq-f{height:100%;border-radius:2px;background:#111}
+.tag{font-size:10px;padding:1px 7px;border-radius:99px;background:var(--b-f5f5f5);border:1px solid var(--l-eeeeee);color:var(--t-666666)}
+.yrs{position:absolute;top:7px;right:8px;font-size:9px;color:var(--t-bbbbbb);font-family:monospace}
+.freq{height:4px;border-radius:2px;background:var(--b-eeeeee);margin-top:5px}
+.freq-f{height:100%;border-radius:2px;background:var(--b-111111)}
 /* Tag colors */
-.tag.ca{background:#fff0f0;color:#c0392b;border-color:#fcc}
-.tag.ne{background:#f0f0ff;color:#5b21b6;border-color:#c4b5fd}
-.tag.en{background:#fffbeb;color:#b45309;border-color:#fde68a}
-.tag.ga{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
-.tag.re{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
-.tag.ur{background:#fdf4ff;color:#7e22ce;border-color:#e9d5ff}
-.tag.lo{background:#f0fdfa;color:#0f766e;border-color:#99f6e4}
-.tag.gy{background:#fdf2f8;color:#9d174d;border-color:#fbcfe8}
-.tag.hu{background:#fefce8;color:#854d0e;border-color:#fde68a}
-.tag.he{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+.tag.ca{background:var(--b-fff0f0);color:var(--t-c0392b);border-color:var(--l-ffcccc)}
+.tag.ne{background:var(--b-f0f0ff);color:var(--t-5b21b6);border-color:var(--l-c4b5fd)}
+.tag.en{background:var(--b-fffbeb);color:var(--t-b45309);border-color:var(--l-fde68a)}
+.tag.ga{background:var(--b-ecfdf5);color:var(--t-065f46);border-color:var(--l-a7f3d0)}
+.tag.re{background:var(--b-eff6ff);color:var(--t-1d4ed8);border-color:var(--l-bfdbfe)}
+.tag.ur{background:var(--b-fdf4ff);color:var(--t-7e22ce);border-color:var(--l-e9d5ff)}
+.tag.lo{background:var(--b-f0fdfa);color:var(--t-0f766e);border-color:var(--l-99f6e4)}
+.tag.gy{background:var(--b-fdf2f8);color:var(--t-9d174d);border-color:var(--l-fbcfe8)}
+.tag.hu{background:var(--b-fefce8);color:var(--t-854d0e);border-color:var(--l-fde68a)}
+.tag.he{background:var(--b-fff1f2);color:var(--t-be123c);border-color:var(--l-fecdd3)}
 /* Modal */
 .overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:none;align-items:flex-start;justify-content:center;padding:1rem;overflow-y:auto}
 .overlay.open{display:flex}
-.modal{background:#fff;border-radius:14px;width:100%;max-width:680px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
-.mhdr{padding:1rem 1.2rem;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:sticky;top:0;background:#fff;border-radius:14px 14px 0 0}
+.modal{background:var(--b-ffffff);border-radius:14px;width:100%;max-width:680px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.mhdr{padding:1rem 1.2rem;border-bottom:1px solid var(--l-f0f0f0);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:sticky;top:0;background:var(--b-ffffff);border-radius:14px 14px 0 0}
 .mhdr-left h2{font-size:15px;font-weight:600}
-.mhdr-left .mdx{font-size:12px;color:#4caf82;font-weight:500;margin-top:2px}
-.mclose{background:none;border:none;font-size:18px;cursor:pointer;color:#aaa;padding:0 4px}
+.mhdr-left .mdx{font-size:12px;color:var(--t-4caf82);font-weight:500;margin-top:2px}
+.mclose{background:none;border:none;font-size:18px;cursor:pointer;color:var(--t-aaaaaa);padding:0 4px}
 .mbody{padding:1.1rem 1.2rem}
 .msec{margin-bottom:1.1rem}
-.msec h3{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#aaa;margin-bottom:.45rem;display:flex;align-items:center;gap:5px}
-.msec h3::after{content:'';flex:1;height:1px;background:#f0f0f0}
-.msec p{font-size:12px;line-height:1.75;color:#333}
+.msec h3{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--t-aaaaaa);margin-bottom:.45rem;display:flex;align-items:center;gap:5px}
+.msec h3::after{content:'';flex:1;height:1px;background:var(--b-f0f0f0)}
+.msec p{font-size:12px;line-height:1.75;color:var(--t-333333)}
 .msec ul{padding-left:1rem;font-size:12px}
-.msec li{line-height:1.75;color:#333}
-.msec li strong{color:#111}
+.msec li{line-height:1.75;color:var(--t-333333)}
+.msec li strong{color:var(--t-111111)}
 .ko-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:.3rem}
-.ko-item{background:#f8f8f8;border:1px solid #eee;border-radius:7px;padding:6px 9px;font-size:11px;color:#444;line-height:1.4}
-.ko-item.pos{background:#f0faf5;border-color:#b8e8cc;color:#065f46}
+.ko-item{background:var(--b-f8f8f8);border:1px solid var(--l-eeeeee);border-radius:7px;padding:6px 9px;font-size:11px;color:var(--t-444444);line-height:1.4}
+.ko-item.pos{background:var(--b-f0faf5);border-color:var(--l-b8e8cc);color:var(--t-065f46)}
 .dd-wrap{display:flex;gap:5px;flex-wrap:wrap;margin-top:.3rem}
-.dd-pill{font-size:11px;padding:3px 9px;border-radius:99px;background:#f5f5f5;border:1px solid #eee;color:#555}
-.dd-pill.main{background:#111;color:#fff;border-color:#111}
+.dd-pill{font-size:11px;padding:3px 9px;border-radius:99px;background:var(--b-f5f5f5);border:1px solid var(--l-eeeeee);color:var(--t-555555)}
+.dd-pill.main{background:var(--b-111111);color:var(--t-ffffff);border-color:var(--l-111111)}
 .yr-row{display:flex;gap:4px;flex-wrap:wrap;margin-top:.3rem}
-.yr-tag{font-size:10px;padding:2px 7px;border-radius:4px;background:#f5f5f5;color:#888;font-family:monospace;border:1px solid #eee}
-.tip-box{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:.6rem .8rem;font-size:11px;color:#92400e;line-height:1.6;margin-top:.5rem}
+.yr-tag{font-size:10px;padding:2px 7px;border-radius:4px;background:var(--b-f5f5f5);color:var(--t-888888);font-family:monospace;border:1px solid var(--l-eeeeee)}
+.tip-box{background:var(--b-fffbeb);border:1px solid var(--l-fde68a);border-radius:8px;padding:.6rem .8rem;font-size:11px;color:var(--t-92400e);line-height:1.6;margin-top:.5rem}
 .ice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:.3rem}
-.ice-card{background:#f8f8f8;border-radius:7px;padding:7px;font-size:11px;border:1px solid #eee}
-.ice-card .lbl{font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#888;margin-bottom:2px}
+.ice-card{background:var(--b-f8f8f8);border-radius:7px;padding:7px;font-size:11px;border:1px solid var(--l-eeeeee)}
+.ice-card .lbl{font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--t-888888);margin-bottom:2px}
 /* Comm section */
-.comm-card{background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:.8rem;margin-bottom:7px}
+.comm-card{background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:10px;padding:.8rem;margin-bottom:7px}
 .comm-type{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;padding:2px 8px;border-radius:4px;margin-bottom:.35rem}
-.mot{background:#e8f7ee;color:#1a6e42}.sn{background:#fdecea;color:#9b1c1c}.ps{background:#ede9fe;color:#5b21b6}.con{background:#fff8e1;color:#78350f}.sdm{background:#dbeafe;color:#1e40af}.fa{background:#f1f5f9;color:#334155}
+.mot{background:var(--b-e8f7ee);color:var(--t-1a6e42)}.sn{background:var(--b-fdecea);color:var(--t-9b1c1c)}.ps{background:var(--b-ede9fe);color:var(--t-5b21b6)}.con{background:var(--b-fff8e1);color:var(--t-78350f)}.sdm{background:var(--b-dbeafe);color:var(--t-1e40af)}.fa{background:var(--b-f1f5f9);color:var(--t-334155)}
 .comm-title{font-size:12px;font-weight:600;margin-bottom:.25rem}
-.comm-body{font-size:11px;color:#666;line-height:1.6}
-.comm-tip{font-size:11px;color:#4caf82;margin-top:.3rem;line-height:1.5}
+.comm-body{font-size:11px;color:var(--t-666666);line-height:1.6}
+.comm-tip{font-size:11px;color:var(--t-4caf82);margin-top:.3rem;line-height:1.5}
 /* Farmaco */
-.farm-card{background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:.85rem;margin-bottom:8px}
+.farm-card{background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:10px;padding:.85rem;margin-bottom:8px}
 .farm-dx{font-size:13px;font-weight:600;margin-bottom:.3rem}
-.farm-rx{font-size:12px;color:#333;line-height:1.6;margin-bottom:.3rem}
-.farm-vragen{font-size:11px;color:#888;line-height:1.5}
+.farm-rx{font-size:12px;color:var(--t-333333);line-height:1.6;margin-bottom:.3rem}
+.farm-vragen{font-size:11px;color:var(--t-888888);line-height:1.5}
 /* Tips */
-.tip-card{background:#fff;border:1px solid #e8e8e8;border-radius:10px;padding:.9rem;margin-bottom:8px}
+.tip-card{background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:10px;padding:.9rem;margin-bottom:8px}
 .tip-card h3{font-size:12px;font-weight:600;margin-bottom:.5rem}
-.empty{text-align:center;padding:2.5rem;color:#bbb;font-size:12px}
+.empty{text-align:center;padding:2.5rem;color:var(--t-bbbbbb);font-size:12px}
 </style>
 <div class="header">
   <button class="back" onclick="backToMenu()">← Menu</button>
@@ -1513,7 +1541,7 @@ const TIPSD=[
 <li><strong>Klinisch onderzoek (8 min):</strong> vitale parameters altijd + specifiek KO</li>
 <li><strong>UAP (7 min):</strong> uitleg (terugkoppelen aan anamnese!) + advies + planning</li>
 </ol>
-<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:7px;padding:.5rem .7rem;margin-top:.5rem;font-size:11px;color:#92400e">
+<div style="background:var(--b-fffbeb);border:1px solid var(--l-fde68a);border-radius:7px;padding:.5rem .7rem;margin-top:.5rem;font-size:11px;color:var(--t-92400e)">
 ⚠️ Tijdstekort is het grootste probleem: oefen met 25 min timer. ICE te laat = veel punten verloren!</div>`},
 {title:"💊 6-stappenplan farmacotherapie",body:`<ol style="padding-left:1.1rem;line-height:2;font-size:12px">
 <li>Patiëntprobleem definiëren</li>
@@ -1668,33 +1696,33 @@ buildTips();
 </div>
 
 
-<div id="longcase-content" style="display:none;min-height:100vh;background:#f8f8f6">
-<div style="padding:.75rem 1.1rem;background:#fff;border-bottom:1px solid #eee;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50">
-  <button style="font-size:11px;color:#888;background:none;border:none;cursor:pointer;padding:0" onmouseenter="this.style.color='#111'" onmouseleave="this.style.color='#888'" onclick="backToMenu()">← Menu</button>
-  <h1 style="font-size:15px;font-weight:600;font-family:Inter,system-ui,sans-serif">Longcase Voorbereiding <small style="font-weight:400;color:#999;font-size:11px;margin-left:6px">GKE 2016–2026</small></h1>
+<div id="longcase-content" style="display:none;min-height:100vh;background:var(--b-f8f8f6)">
+<div style="padding:.75rem 1.1rem;background:var(--b-ffffff);border-bottom:1px solid var(--l-eeeeee);display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:50">
+  <button style="font-size:11px;color:var(--t-888888);background:none;border:none;cursor:pointer;padding:0" onmouseenter="this.style.color='var(--t-111111)'" onmouseleave="this.style.color='var(--t-888888)'" onclick="backToMenu()">← Menu</button>
+  <h1 style="font-size:15px;font-weight:600;font-family:Inter,system-ui,sans-serif">Longcase Voorbereiding <small style="font-weight:400;color:var(--t-999999);font-size:11px;margin-left:6px">GKE 2016–2026</small></h1>
 </div>
 <div style="max-width:720px;margin:.8rem auto 0;padding:0 1.1rem">
   <a href="https://docs.google.com/presentation/d/1kzt0utd5w0nkUFN-48d6tJvT_ivjqJQc6oj2hPvJ8NQ/edit?usp=sharing" target="_blank" rel="noopener"
-     style="display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid #e8e8e8;border-radius:12px;padding:.85rem 1rem;text-decoration:none;color:#111;transition:all .15s"
-     onmouseenter="this.style.borderColor='#111';this.style.boxShadow='3px 3px 0 #111';this.style.transform='translate(-1px,-1px)'"
-     onmouseleave="this.style.borderColor='#e8e8e8';this.style.boxShadow='none';this.style.transform='none'">
+     style="display:flex;align-items:center;gap:12px;background:var(--b-ffffff);border:1.5px solid var(--l-e8e8e8);border-radius:12px;padding:.85rem 1rem;text-decoration:none;color:var(--t-111111);transition:all .15s"
+     onmouseenter="this.style.borderColor='var(--l-111111)';this.style.boxShadow='3px 3px 0 var(--s-111111)';this.style.transform='translate(-1px,-1px)'"
+     onmouseleave="this.style.borderColor='var(--l-e8e8e8)';this.style.boxShadow='none';this.style.transform='none'">
     <span style="font-size:32px">🔗</span>
     <div>
       <div style="font-size:13px;font-weight:600;margin-bottom:2px">Differentiaaldiagnoses KC — Google Slides</div>
-      <div style="font-size:11px;color:#888;line-height:1.5">Overzicht van DD's per aanmeldingsklacht (commentaar toegestaan).<br>Laat je e-mailadres achter om toegang te vragen en mee te werken!</div>
+      <div style="font-size:11px;color:var(--t-888888);line-height:1.5">Overzicht van DD's per aanmeldingsklacht (commentaar toegestaan).<br>Laat je e-mailadres achter om toegang te vragen en mee te werken!</div>
     </div>
-    <span style="margin-left:auto;font-size:18px;color:#bbb">→</span>
+    <span style="margin-left:auto;font-size:18px;color:var(--t-bbbbbb)">→</span>
   </a>
 </div>
 <div style="max-width:720px;margin:0 auto;padding:1rem 1.1rem" id="lc-wrap"></div>
 <div id="lc-ov" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:flex-start;justify-content:center;padding:1rem;overflow-y:auto">
-  <div style="background:#fff;border-radius:14px;width:100%;max-width:680px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
-    <div style="padding:1rem 1.2rem;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:sticky;top:0;background:#fff;border-radius:14px 14px 0 0">
+  <div style="background:var(--b-ffffff);border-radius:14px;width:100%;max-width:680px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)">
+    <div style="padding:1rem 1.2rem;border-bottom:1px solid var(--l-f0f0f0);display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:sticky;top:0;background:var(--b-ffffff);border-radius:14px 14px 0 0">
       <div>
         <h2 id="lc-mod-title" style="font-size:15px;font-weight:600;font-family:Inter,system-ui,sans-serif"></h2>
-        <div id="lc-mod-sub" style="font-size:11px;color:#888;margin-top:2px;font-family:Inter,system-ui,sans-serif"></div>
+        <div id="lc-mod-sub" style="font-size:11px;color:var(--t-888888);margin-top:2px;font-family:Inter,system-ui,sans-serif"></div>
       </div>
-      <button onclick="document.getElementById('lc-ov').style.display='none'" style="background:none;border:none;font-size:18px;cursor:pointer;color:#aaa;padding:0 4px">✕</button>
+      <button onclick="document.getElementById('lc-ov').style.display='none'" style="background:none;border:none;font-size:18px;cursor:pointer;color:var(--t-aaaaaa);padding:0 4px">✕</button>
     </div>
     <div id="lc-mod-body" style="padding:1.1rem 1.2rem;font-family:Inter,system-ui,sans-serif"></div>
   </div>
@@ -1703,9 +1731,9 @@ buildTips();
 
 <!-- Tips panel -->
 <div id="lc-tips" style="display:none;max-width:720px;margin:0 auto;padding:1rem 1.1rem">
-  <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
+  <div style="background:var(--b-fffbeb);border:1px solid var(--l-fde68a);border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
     <div style="font-size:12px;font-weight:700;margin-bottom:.6rem">📌 Praktisch (ervaringen studenten 2026)</div>
-    <ul style="font-size:12px;color:#444;line-height:1.75;padding-left:1.1rem;margin:0">
+    <ul style="font-size:12px;color:var(--t-444444);line-height:1.75;padding-left:1.1rem;margin:0">
     <li>Aanmelden op het uur van je planning; daarna een halfuur om naar je dienst te gaan (vaak per twee).</li>
     <li>Je krijgt vooraf meestal geen info over de patiënt. Soms lag er materiaal, soms niet: zeg dan wat je zou doen en je krijgt de bevindingen.</li>
     <li>Anamnese + KO duurden vaak maar ±15 minuten, soms met de jury erbij. Daarna 15–30 minuten vragen, vaak eerst 'brief de casus'.</li>
@@ -1716,41 +1744,41 @@ buildTips();
     </ul>
   </div>
 
-  <div style="background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
+  <div style="background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
     <div style="font-size:12px;font-weight:700;margin-bottom:.6rem;display:flex;align-items:center;gap:6px">🎯 Wat IS een longcase eigenlijk?</div>
-    <div style="font-size:12px;color:#444;line-height:1.75">Je krijgt een <strong>echte patiënt op een echte ziekenhuisafdeling</strong>. Je hebt ~45-60 min om de anamnese te nemen en klinisch onderzoek te doen. Daarna presenteer je aan een jury van 3 specialisten. Zij vragen door op alles: labo, beeldvorming, behandeling, bijwerkingen, prognose.<br><br>
+    <div style="font-size:12px;color:var(--t-444444);line-height:1.75">Je krijgt een <strong>echte patiënt op een echte ziekenhuisafdeling</strong>. Je hebt ~45-60 min om de anamnese te nemen en klinisch onderzoek te doen. Daarna presenteer je aan een jury van 3 specialisten. Zij vragen door op alles: labo, beeldvorming, behandeling, bijwerkingen, prognose.<br><br>
     Het is geen MCQ. Het is geen OSCE-station van 10 min. Het is een <em>echt klinisch verhaal</em> dat jij moet reconstrueren en verdedigen. De jury wil <strong>klinisch redeneren</strong> zien, niet van buiten geleerde antwoorden.</div>
   </div>
 
-  <div style="background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
+  <div style="background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
     <div style="font-size:12px;font-weight:700;margin-bottom:.6rem;display:flex;align-items:center;gap:6px">😰 Waarom voelt dit zo overweldigend?</div>
-    <div style="font-size:12px;color:#444;line-height:1.75">Omdat je het gevoel hebt dat je <em>alles</em> moet kennen. Dat klopt gedeeltelijk — maar de jury weet ook dat je geen specialist bent. Ze testen of je <strong>veilig en logisch kunt redeneren</strong>, niet of je alle doseringen uit het hoofd kent. Het is oké om te zeggen: "Dat zou ik opzoeken in het BCFI/UpToDate." Wat ze NIET willen horen: stilte, paniek, of geen enkel idee van de aanpak.</div>
+    <div style="font-size:12px;color:var(--t-444444);line-height:1.75">Omdat je het gevoel hebt dat je <em>alles</em> moet kennen. Dat klopt gedeeltelijk — maar de jury weet ook dat je geen specialist bent. Ze testen of je <strong>veilig en logisch kunt redeneren</strong>, niet of je alle doseringen uit het hoofd kent. Het is oké om te zeggen: "Dat zou ik opzoeken in het BCFI/UpToDate." Wat ze NIET willen horen: stilte, paniek, of geen enkel idee van de aanpak.</div>
   </div>
 
-  <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
-    <div style="font-size:12px;font-weight:700;margin-bottom:.7rem;color:#92400e">📅 Stap-voor-stap studieplan (6 weken voor examen)</div>
+  <div style="background:var(--b-fffbeb);border:1px solid var(--l-fde68a);border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
+    <div style="font-size:12px;font-weight:700;margin-bottom:.7rem;color:var(--t-92400e)">📅 Stap-voor-stap studieplan (6 weken voor examen)</div>
     <div style="display:flex;flex-direction:column;gap:6px">
-      <div style="background:#fff8e1;border-radius:8px;padding:.6rem .8rem;font-size:11px;color:#78350f;line-height:1.65"><strong>Week 1-2: Structuur leren</strong><br>Ken de anamnese-structuur van buiten (WWKKVV + familiaal + medicatie + B-symptomen). Oefen met 1 casus per dag: vertel het verhaal hardop in 3 minuten. Geen perfecte inhoud nodig — het gaat om de <em>flow</em>.</div>
-      <div style="background:#fff8e1;border-radius:8px;padding:.6rem .8rem;font-size:11px;color:#78350f;line-height:1.65"><strong>Week 3-4: Diagnose per diagnose</strong><br>Neem de meest frequente diagnoses (hartfalen, borstCA, colonCA, CVA, meningitis…). Leer per diagnose: aanmeldingsklacht → binnencirkel DD → KO-bevindingen → bijkomend onderzoek → behandeling → <em>specifieke bijvragen</em> van de jury. Dit platform helpt daarvoor.</div>
-      <div style="background:#fff8e1;border-radius:8px;padding:.6rem .8rem;font-size:11px;color:#78350f;line-height:1.65"><strong>Week 5: Simulaties</strong><br>Oefen met medestudenten: één speelt patiënt (lees een casus voor), de ander neemt de anamnese. Dan wisselen. Dit is het meest effectieve wat je kunt doen. Je ontdekt dat je meer weet dan je denkt.</div>
-      <div style="background:#fff8e1;border-radius:8px;padding:.6rem .8rem;font-size:11px;color:#78350f;line-height:1.65"><strong>Week 6: Bijvragen stampen</strong><br>Gebruik dit platform: bekijk de bijvragen per diagnose. Focus op de diagnoses die 3+ jaar terugkwamen. Maak flashcards van specifieke getallen (NT-proBNP, CHADSVASC, Wells-score, Gleason, B-symptomen criteria…).</div>
+      <div style="background:var(--b-fff8e1);border-radius:8px;padding:.6rem .8rem;font-size:11px;color:var(--t-78350f);line-height:1.65"><strong>Week 1-2: Structuur leren</strong><br>Ken de anamnese-structuur van buiten (WWKKVV + familiaal + medicatie + B-symptomen). Oefen met 1 casus per dag: vertel het verhaal hardop in 3 minuten. Geen perfecte inhoud nodig — het gaat om de <em>flow</em>.</div>
+      <div style="background:var(--b-fff8e1);border-radius:8px;padding:.6rem .8rem;font-size:11px;color:var(--t-78350f);line-height:1.65"><strong>Week 3-4: Diagnose per diagnose</strong><br>Neem de meest frequente diagnoses (hartfalen, borstCA, colonCA, CVA, meningitis…). Leer per diagnose: aanmeldingsklacht → binnencirkel DD → KO-bevindingen → bijkomend onderzoek → behandeling → <em>specifieke bijvragen</em> van de jury. Dit platform helpt daarvoor.</div>
+      <div style="background:var(--b-fff8e1);border-radius:8px;padding:.6rem .8rem;font-size:11px;color:var(--t-78350f);line-height:1.65"><strong>Week 5: Simulaties</strong><br>Oefen met medestudenten: één speelt patiënt (lees een casus voor), de ander neemt de anamnese. Dan wisselen. Dit is het meest effectieve wat je kunt doen. Je ontdekt dat je meer weet dan je denkt.</div>
+      <div style="background:var(--b-fff8e1);border-radius:8px;padding:.6rem .8rem;font-size:11px;color:var(--t-78350f);line-height:1.65"><strong>Week 6: Bijvragen stampen</strong><br>Gebruik dit platform: bekijk de bijvragen per diagnose. Focus op de diagnoses die 3+ jaar terugkwamen. Maak flashcards van specifieke getallen (NT-proBNP, CHADSVASC, Wells-score, Gleason, B-symptomen criteria…).</div>
     </div>
   </div>
 
-  <div style="background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
+  <div style="background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
     <div style="font-size:12px;font-weight:700;margin-bottom:.7rem">🧠 Hoe memoriseer je zoveel informatie?</div>
     <div style="display:flex;flex-direction:column;gap:5px">
-      <div style="font-size:11px;color:#333;line-height:1.7;padding:.5rem .7rem;background:#f8f8f6;border-radius:7px;border-left:3px solid #111"><strong>Bouw schema's, geen lijsten</strong> — Teken een mindmap per diagnose: aanmeldingsklacht in het midden, DD eromheen, onderzoek en behandeling als takken. Visuele structuur beklijft beter dan tekst.</div>
-      <div style="font-size:11px;color:#333;line-height:1.7;padding:.5rem .7rem;background:#f8f8f6;border-radius:7px;border-left:3px solid #111"><strong>Vertel het verhaal hardop</strong> — Leg een diagnose uit aan een denkbeeldige patiënt of vriend. Als je het niet kunt uitleggen zonder jargon, ken je het niet goed genoeg. Dit is ook exact wat de longcase vraagt.</div>
-      <div style="font-size:11px;color:#333;line-height:1.7;padding:.5rem .7rem;background:#f8f8f6;border-radius:7px;border-left:3px solid #111"><strong>Spaced repetition</strong> — Gebruik Anki of gewoon papieren kaartjes. Herhaal diagnoses op dag 1, dag 3, dag 7, dag 14. Getallen (grenswaarden, scores) zijn het best zo te stampen.</div>
-      <div style="font-size:11px;color:#333;line-height:1.7;padding:.5rem .7rem;background:#f8f8f6;border-radius:7px;border-left:3px solid #111"><strong>Koppel aan echte patiënten</strong> — Denk terug aan stageperiodes: welke patiënten heb je gezien? Een gezicht + verhaal = sterkste geheugenhaak. "De man van 68 met hartfalen en TAVI in week 3 van UZ" onthoud je beter dan een abstracte definitie.</div>
-      <div style="font-size:11px;color:#333;line-height:1.7;padding:.5rem .7rem;background:#f8f8f6;border-radius:7px;border-left:3px solid #111"><strong>Mnemonics voor DD</strong> — VINDICATE, IIIM, 4H/4T (staat in dit platform). Eén geheugensteun kan op het moment zelf je leven redden als je het even kwijt bent.</div>
+      <div style="font-size:11px;color:var(--t-333333);line-height:1.7;padding:.5rem .7rem;background:var(--b-f8f8f6);border-radius:7px;border-left:3px solid var(--l-111111)"><strong>Bouw schema's, geen lijsten</strong> — Teken een mindmap per diagnose: aanmeldingsklacht in het midden, DD eromheen, onderzoek en behandeling als takken. Visuele structuur beklijft beter dan tekst.</div>
+      <div style="font-size:11px;color:var(--t-333333);line-height:1.7;padding:.5rem .7rem;background:var(--b-f8f8f6);border-radius:7px;border-left:3px solid var(--l-111111)"><strong>Vertel het verhaal hardop</strong> — Leg een diagnose uit aan een denkbeeldige patiënt of vriend. Als je het niet kunt uitleggen zonder jargon, ken je het niet goed genoeg. Dit is ook exact wat de longcase vraagt.</div>
+      <div style="font-size:11px;color:var(--t-333333);line-height:1.7;padding:.5rem .7rem;background:var(--b-f8f8f6);border-radius:7px;border-left:3px solid var(--l-111111)"><strong>Spaced repetition</strong> — Gebruik Anki of gewoon papieren kaartjes. Herhaal diagnoses op dag 1, dag 3, dag 7, dag 14. Getallen (grenswaarden, scores) zijn het best zo te stampen.</div>
+      <div style="font-size:11px;color:var(--t-333333);line-height:1.7;padding:.5rem .7rem;background:var(--b-f8f8f6);border-radius:7px;border-left:3px solid var(--l-111111)"><strong>Koppel aan echte patiënten</strong> — Denk terug aan stageperiodes: welke patiënten heb je gezien? Een gezicht + verhaal = sterkste geheugenhaak. "De man van 68 met hartfalen en TAVI in week 3 van UZ" onthoud je beter dan een abstracte definitie.</div>
+      <div style="font-size:11px;color:var(--t-333333);line-height:1.7;padding:.5rem .7rem;background:var(--b-f8f8f6);border-radius:7px;border-left:3px solid var(--l-111111)"><strong>Mnemonics voor DD</strong> — VINDICATE, IIIM, 4H/4T (staat in dit platform). Eén geheugensteun kan op het moment zelf je leven redden als je het even kwijt bent.</div>
     </div>
   </div>
 
-  <div style="background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
+  <div style="background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
     <div style="font-size:12px;font-weight:700;margin-bottom:.7rem">🩺 Op de dag zelf: bij de patiënt</div>
-    <div style="font-size:11px;color:#444;line-height:1.85">
+    <div style="font-size:11px;color:var(--t-444444);line-height:1.85">
       <div style="margin-bottom:4px">✅ <strong>Schrijf terwijl je praat</strong> — je MAG notities maken tijdens de anamnese. Gebruik ze bij je presentatie. Structureer: klacht → verloop → systemen → VG → medicatie → FA → SH</div>
       <div style="margin-bottom:4px">✅ <strong>Stel open vragen eerst</strong> — "Vertel me eens wat u hier brengt?" Laat de patiënt praten. Stuur bij als nodig. Sluit af met gesloten vragen voor specifieke info.</div>
       <div style="margin-bottom:4px">✅ <strong>Klinisch OZ gericht maar volledig</strong> — focus op het hoofdprobleem maar doe ook basisparameters en relevante systemen. Je kunt altijd zeggen: "Bij meer tijd zou ik ook X doen."</div>
@@ -1759,10 +1787,10 @@ buildTips();
     </div>
   </div>
 
-  <div style="background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
+  <div style="background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
     <div style="font-size:12px;font-weight:700;margin-bottom:.7rem">🎤 Bij de jury: presentatiestructuur</div>
-    <div style="font-size:11px;color:#444;line-height:1.85">
-      <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;padding:.6rem .8rem;margin-bottom:6px;font-family:monospace;font-size:11px">"<strong>[Naam]</strong> is een <strong>[leeftijd]j [M/V]</strong> met als antecedenten <strong>[VG kort]</strong>, die zich aanmeldt met <strong>[aanmeldingsklacht]</strong> sinds <strong>[tijdsduur]</strong>."</div>
+    <div style="font-size:11px;color:var(--t-444444);line-height:1.85">
+      <div style="background:var(--b-f0fdf4);border:1px solid var(--l-bbf7d0);border-radius:7px;padding:.6rem .8rem;margin-bottom:6px;font-family:monospace;font-size:11px">"<strong>[Naam]</strong> is een <strong>[leeftijd]j [M/V]</strong> met als antecedenten <strong>[VG kort]</strong>, die zich aanmeldt met <strong>[aanmeldingsklacht]</strong> sinds <strong>[tijdsduur]</strong>."</div>
       <div style="margin-bottom:4px">→ Dan: <strong>HPC</strong> (verloop, kwaliteit, kwantiteit, uitlokkende factoren, verwante symptomen)</div>
       <div style="margin-bottom:4px">→ <strong>Systemen</strong> doorlopen (relevant voor casus)</div>
       <div style="margin-bottom:4px">→ <strong>KO-bevindingen</strong>: parameters, positieve én relevante negatieve bevindingen</div>
@@ -1773,19 +1801,19 @@ buildTips();
     </div>
   </div>
 
-  <div style="background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
+  <div style="background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
     <div style="font-size:12px;font-weight:700;margin-bottom:.7rem">💬 Omgaan met moeilijke jury-vragen</div>
     <div style="display:flex;flex-direction:column;gap:5px">
-      <div style="font-size:11px;color:#333;line-height:1.7;padding:.5rem .7rem;background:#f8f8f6;border-radius:7px"><strong>"Ik weet het niet"</strong> is beter dan gokken. Zeg: <em>"Dat weet ik niet uit het hoofd, maar ik zou dat opzoeken in het BCFI / UpToDate / Domus Medica richtlijn."</em> Examinatoren appreciëren eerlijkheid.</div>
-      <div style="font-size:11px;color:#333;line-height:1.7;padding:.5rem .7rem;background:#f8f8f6;border-radius:7px"><strong>Ze stellen een vraag waar je van afwijkt</strong> → Blijf rustig. Herdenk. Zeg: <em>"U heeft gelijk, ik had ook aan X moeten denken omdat…"</em> Toegeven is geen zwakte.</div>
-      <div style="font-size:11px;color:#333;line-height:1.7;padding:.5rem .7rem;background:#f8f8f6;border-radius:7px"><strong>Ze zeggen niks of knikken</strong> → Ga door. Offner en sommige jury-leden geven bewust geen feedback. Dat is normaal. Gaan jij maar door.</div>
-      <div style="font-size:11px;color:#333;line-height:1.7;padding:.5rem .7rem;background:#f8f8f6;border-radius:7px"><strong>Je vergeet iets</strong> → Voeg het toe: <em>"Wat ik nog wou vermelden…"</em> De jury waardeert dat je volledigheid nastreeft.</div>
+      <div style="font-size:11px;color:var(--t-333333);line-height:1.7;padding:.5rem .7rem;background:var(--b-f8f8f6);border-radius:7px"><strong>"Ik weet het niet"</strong> is beter dan gokken. Zeg: <em>"Dat weet ik niet uit het hoofd, maar ik zou dat opzoeken in het BCFI / UpToDate / Domus Medica richtlijn."</em> Examinatoren appreciëren eerlijkheid.</div>
+      <div style="font-size:11px;color:var(--t-333333);line-height:1.7;padding:.5rem .7rem;background:var(--b-f8f8f6);border-radius:7px"><strong>Ze stellen een vraag waar je van afwijkt</strong> → Blijf rustig. Herdenk. Zeg: <em>"U heeft gelijk, ik had ook aan X moeten denken omdat…"</em> Toegeven is geen zwakte.</div>
+      <div style="font-size:11px;color:var(--t-333333);line-height:1.7;padding:.5rem .7rem;background:var(--b-f8f8f6);border-radius:7px"><strong>Ze zeggen niks of knikken</strong> → Ga door. Offner en sommige jury-leden geven bewust geen feedback. Dat is normaal. Gaan jij maar door.</div>
+      <div style="font-size:11px;color:var(--t-333333);line-height:1.7;padding:.5rem .7rem;background:var(--b-f8f8f6);border-radius:7px"><strong>Je vergeet iets</strong> → Voeg het toe: <em>"Wat ik nog wou vermelden…"</em> De jury waardeert dat je volledigheid nastreeft.</div>
     </div>
   </div>
 
-  <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
-    <div style="font-size:12px;font-weight:700;margin-bottom:.5rem;color:#166534">🌟 Wat zeggen geslaagde studenten? (uit de documenten)</div>
-    <div style="font-size:11px;color:#166534;line-height:1.85">
+  <div style="background:var(--b-f0fdf4);border:1px solid var(--l-bbf7d0);border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
+    <div style="font-size:12px;font-weight:700;margin-bottom:.5rem;color:var(--t-166534)">🌟 Wat zeggen geslaagde studenten? (uit de documenten)</div>
+    <div style="font-size:11px;color:var(--t-166534);line-height:1.85">
       <div style="margin-bottom:3px">💬 <em>"De jury was super vriendelijk! Ze helpen je echt op weg als je vastloopt."</em></div>
       <div style="margin-bottom:3px">💬 <em>"Je mag een schriftje meenemen en schrijven tijdens je anamnese. Gebruik dat!"</em></div>
       <div style="margin-bottom:3px">💬 <em>"Per voormiddag/namiddag is het dezelfde casus — overleg nadien met medestudenten is goud waard."</em></div>
@@ -1795,9 +1823,9 @@ buildTips();
     </div>
   </div>
 
-  <div style="background:#fff0f0;border:1px solid #fcc;border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
-    <div style="font-size:12px;font-weight:700;margin-bottom:.5rem;color:#9b1c1c">⚠️ Meest gemaakte fouten bij de longcase</div>
-    <div style="font-size:11px;color:#9b1c1c;line-height:1.85">
+  <div style="background:var(--b-fff0f0);border:1px solid var(--l-ffcccc);border-radius:12px;padding:1rem 1.1rem;margin-bottom:10px">
+    <div style="font-size:12px;font-weight:700;margin-bottom:.5rem;color:var(--t-9b1c1c)">⚠️ Meest gemaakte fouten bij de longcase</div>
+    <div style="font-size:11px;color:var(--t-9b1c1c);line-height:1.85">
       <div style="margin-bottom:3px">❌ Te veel vertellen, te weinig structuur — de jury wil een verhaal, geen opsomming</div>
       <div style="margin-bottom:3px">❌ Geen DD geven of DD pas op het einde — DD hoort in de presentatie verwerkt te zitten</div>
       <div style="margin-bottom:3px">❌ Afwijkingen in labo niet opmerken of niet interpreteren</div>
@@ -1807,14 +1835,14 @@ buildTips();
     </div>
   </div>
 
-  <div style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:1rem 1.1rem">
+  <div style="background:var(--b-f1f5f9);border:1px solid var(--l-e2e8f0);border-radius:12px;padding:1rem 1.1rem">
     <div style="font-size:12px;font-weight:700;margin-bottom:.5rem">🔑 Samenvatting: de 5 gouden regels</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-      <div style="background:#fff;border-radius:8px;padding:.6rem;font-size:11px;color:#333;line-height:1.6;text-align:center"><strong style="display:block;font-size:16px;margin-bottom:3px">1</strong>Structuur boven perfectie — een gestructureerde presentatie met hiaten scoort beter dan een ongestructureerde met alles erin</div>
-      <div style="background:#fff;border-radius:8px;padding:.6rem;font-size:11px;color:#333;line-height:1.6;text-align:center"><strong style="display:block;font-size:16px;margin-bottom:3px">2</strong>Denk hardop — klinisch redeneren is wat ze willen zien, niet van buiten geleerde antwoorden</div>
-      <div style="background:#fff;border-radius:8px;padding:.6rem;font-size:11px;color:#333;line-height:1.6;text-align:center"><strong style="display:block;font-size:16px;margin-bottom:3px">3</strong>Oefen met echte mensen — 10 simulaties met medestudenten &gt; 100u alleen studeren</div>
-      <div style="background:#fff;border-radius:8px;padding:.6rem;font-size:11px;color:#333;line-height:1.6;text-align:center"><strong style="display:block;font-size:16px;margin-bottom:3px">4</strong>Focus op frequente diagnoses — 20 diagnoses goed kennen &gt; 100 diagnoses half kennen</div>
-      <div style="background:#fff;border-radius:8px;padding:.6rem;font-size:11px;color:#333;line-height:1.6;text-align:center;grid-column:1/-1"><strong style="display:block;font-size:16px;margin-bottom:3px">5</strong>De jury is menselijk — ze willen je laten slagen, niet laten zakken. Ze helpen je als je vastloopt.</div>
+      <div style="background:var(--b-ffffff);border-radius:8px;padding:.6rem;font-size:11px;color:var(--t-333333);line-height:1.6;text-align:center"><strong style="display:block;font-size:16px;margin-bottom:3px">1</strong>Structuur boven perfectie — een gestructureerde presentatie met hiaten scoort beter dan een ongestructureerde met alles erin</div>
+      <div style="background:var(--b-ffffff);border-radius:8px;padding:.6rem;font-size:11px;color:var(--t-333333);line-height:1.6;text-align:center"><strong style="display:block;font-size:16px;margin-bottom:3px">2</strong>Denk hardop — klinisch redeneren is wat ze willen zien, niet van buiten geleerde antwoorden</div>
+      <div style="background:var(--b-ffffff);border-radius:8px;padding:.6rem;font-size:11px;color:var(--t-333333);line-height:1.6;text-align:center"><strong style="display:block;font-size:16px;margin-bottom:3px">3</strong>Oefen met echte mensen — 10 simulaties met medestudenten &gt; 100u alleen studeren</div>
+      <div style="background:var(--b-ffffff);border-radius:8px;padding:.6rem;font-size:11px;color:var(--t-333333);line-height:1.6;text-align:center"><strong style="display:block;font-size:16px;margin-bottom:3px">4</strong>Focus op frequente diagnoses — 20 diagnoses goed kennen &gt; 100 diagnoses half kennen</div>
+      <div style="background:var(--b-ffffff);border-radius:8px;padding:.6rem;font-size:11px;color:var(--t-333333);line-height:1.6;text-align:center;grid-column:1/-1"><strong style="display:block;font-size:16px;margin-bottom:3px">5</strong>De jury is menselijk — ze willen je laten slagen, niet laten zakken. Ze helpen je als je vastloopt.</div>
     </div>
   </div>
 
@@ -2000,32 +2028,32 @@ const CAT_LABELS_LC = {
   ortho:"Orthopedie",uro:"Urologie",geriatrie:"Geriatrie"
 };
 const CAT_BG = {
-  cardio:"#fee2e2",neuro:"#ede9fe",gastro:"#dcfce7",gyno:"#fce7f3",
-  peds:"#fef3c7",nefro:"#e0f2fe",onco:"#fef9c3",endo:"#f3e8ff",
-  infect:"#ffedd5",reuma:"#f0fdf4",psy:"#f1f5f9",
-  ortho:"#ecfeff",uro:"#f5f3ff",geriatrie:"#f5f5f4"
+  cardio:"var(--b-fee2e2)",neuro:"var(--b-ede9fe)",gastro:"var(--b-dcfce7)",gyno:"var(--b-fce7f3)",
+  peds:"var(--b-fef3c7)",nefro:"var(--b-e0f2fe)",onco:"var(--b-fef9c3)",endo:"var(--b-f3e8ff)",
+  infect:"var(--b-ffedd5)",reuma:"var(--b-f0fdf4)",psy:"var(--b-f1f5f9)",
+  ortho:"var(--b-ecfeff)",uro:"var(--b-f5f3ff)",geriatrie:"var(--b-f5f5f4)"
 };
 const CAT_TC = {
-  cardio:"#991b1b",neuro:"#5b21b6",gastro:"#166534",gyno:"#9d174d",
-  peds:"#92400e",nefro:"#0c4a6e",onco:"#854d0e",endo:"#6b21a8",
-  infect:"#9a3412",reuma:"#14532d",psy:"#1e293b",
-  ortho:"#155e75",uro:"#5b21b6",geriatrie:"#44403c"
+  cardio:"var(--t-991b1b)",neuro:"var(--t-5b21b6)",gastro:"var(--t-166534)",gyno:"var(--t-9d174d)",
+  peds:"var(--t-92400e)",nefro:"var(--t-0c4a6e)",onco:"var(--t-854d0e)",endo:"var(--t-6b21a8)",
+  infect:"var(--t-9a3412)",reuma:"var(--t-14532d)",psy:"var(--t-1e293b)",
+  ortho:"var(--t-155e75)",uro:"var(--t-5b21b6)",geriatrie:"var(--t-44403c)"
 };
 let lcView = 'cases';
 let lcFilter = 'all';
-function lcBadge(cat){return '<span style="font-size:10px;padding:2px 9px;border-radius:99px;background:'+(CAT_BG[cat]||'#f5f5f5')+';color:'+(CAT_TC[cat]||'#555')+';flex-shrink:0;font-weight:600">'+(CAT_LABELS_LC[cat]||cat)+'</span>';}
+function lcBadge(cat){return '<span style="font-size:10px;padding:2px 9px;border-radius:99px;background:'+(CAT_BG[cat]||'var(--b-f5f5f5)')+';color:'+(CAT_TC[cat]||'var(--t-555555)')+';flex-shrink:0;font-weight:600">'+(CAT_LABELS_LC[cat]||cat)+'</span>';}
 function lcRender(){
   const wrap=document.getElementById('lc-wrap');
   if(!wrap)return;
   const tipsEl=document.getElementById('lc-tips');
   if(tipsEl) tipsEl.style.display=(lcView==='tips'?'':'none');
   const allCats=[...new Set([...LONGCASES.map(x=>x.cat)])];
-  const filterBar='<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.9rem"><button onclick="lcSetFilter(\'all\')" style="padding:4px 12px;border-radius:99px;border:1px solid #ddd;font-size:11px;cursor:pointer;background:'+(lcFilter==='all'?'#111':'#fff')+';color:'+(lcFilter==='all'?'#fff':'#888')+'">Alles</button>'+allCats.map(k=>'<button onclick="lcSetFilter(\''+k+'\')" style="padding:4px 12px;border-radius:99px;border:1px solid #ddd;font-size:11px;cursor:pointer;background:'+(lcFilter===k?'#111':'#fff')+';color:'+(lcFilter===k?'#fff':'#888')+'">'+( CAT_LABELS_LC[k]||k)+'</button>').join('')+'</div>';
-  const tabs='<div style="display:flex;gap:5px;margin-bottom:.9rem;flex-wrap:wrap"><button onclick="lcSetView(\'cases\')" style="padding:7px 16px;border-radius:99px;border:1px solid #ddd;font-size:12px;cursor:pointer;background:'+(lcView==='cases'?'#111':'#fff')+';color:'+(lcView==='cases'?'#fff':'#888')+'">📋 Longcases overzicht</button><button onclick="lcSetView(\'tips\')" style="padding:7px 16px;border-radius:99px;border:1px solid #ddd;font-size:12px;cursor:pointer;background:'+(lcView==='tips'?'#111':'#fff')+';color:'+(lcView==='tips'?'#fff':'#888')+'">💡 Studietips</button></div>';
+  const filterBar='<div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:.9rem"><button onclick="lcSetFilter(\'all\')" style="padding:4px 12px;border-radius:99px;border:1px solid var(--l-dddddd);font-size:11px;cursor:pointer;background:'+(lcFilter==='all'?'var(--b-111111)':'var(--b-ffffff)')+';color:'+(lcFilter==='all'?'var(--t-ffffff)':'var(--t-888888)')+'">Alles</button>'+allCats.map(k=>'<button onclick="lcSetFilter(\''+k+'\')" style="padding:4px 12px;border-radius:99px;border:1px solid var(--l-dddddd);font-size:11px;cursor:pointer;background:'+(lcFilter===k?'var(--b-111111)':'var(--b-ffffff)')+';color:'+(lcFilter===k?'var(--t-ffffff)':'var(--t-888888)')+'">'+( CAT_LABELS_LC[k]||k)+'</button>').join('')+'</div>';
+  const tabs='<div style="display:flex;gap:5px;margin-bottom:.9rem;flex-wrap:wrap"><button onclick="lcSetView(\'cases\')" style="padding:7px 16px;border-radius:99px;border:1px solid var(--l-dddddd);font-size:12px;cursor:pointer;background:'+(lcView==='cases'?'var(--b-111111)':'var(--b-ffffff)')+';color:'+(lcView==='cases'?'var(--t-ffffff)':'var(--t-888888)')+'">📋 Longcases overzicht</button><button onclick="lcSetView(\'tips\')" style="padding:7px 16px;border-radius:99px;border:1px solid var(--l-dddddd);font-size:12px;cursor:pointer;background:'+(lcView==='tips'?'var(--b-111111)':'var(--b-ffffff)')+';color:'+(lcView==='tips'?'var(--t-ffffff)':'var(--t-888888)')+'">💡 Studietips</button></div>';
   if(lcView==='tips'){wrap.innerHTML=tabs;return;}
   {
     const items=LONGCASES.filter(c=>lcFilter==='all'||c.cat===lcFilter);
-    wrap.innerHTML=tabs+filterBar+items.map(lc=>'<div onclick="lcOpenCase('+LONGCASES.indexOf(lc)+')" style="background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:.9rem;margin-bottom:8px;cursor:pointer;transition:all .15s" onmouseenter="this.style.borderColor=\'#111\';this.style.transform=\'translate(-1px,-1px)\';this.style.boxShadow=\'3px 3px 0 #111\'" onmouseleave="this.style.borderColor=\'#e8e8e8\';this.style.transform=\'\';this.style.boxShadow=\'\'"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.3rem"><div style="display:flex;align-items:center;gap:7px"><span style="font-size:20px">'+lc.icon+'</span><strong style="font-size:13px">'+lc.title+'</strong></div>'+lcBadge(lc.cat)+'</div><div style="font-size:11px;color:#777;margin-bottom:.35rem;line-height:1.5">'+lc.klacht+'</div><div style="display:flex;gap:3px;flex-wrap:wrap">'+yrChips(lc.jaren)+'</div></div>').join('');
+    wrap.innerHTML=tabs+filterBar+items.map(lc=>'<div onclick="lcOpenCase('+LONGCASES.indexOf(lc)+')" style="background:var(--b-ffffff);border:1px solid var(--l-e8e8e8);border-radius:12px;padding:.9rem;margin-bottom:8px;cursor:pointer;transition:all .15s" onmouseenter="this.style.borderColor=\'var(--l-111111)\';this.style.transform=\'translate(-1px,-1px)\';this.style.boxShadow=\'3px 3px 0 var(--s-111111)\'" onmouseleave="this.style.borderColor=\'var(--l-e8e8e8)\';this.style.transform=\'\';this.style.boxShadow=\'\'"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:.3rem"><div style="display:flex;align-items:center;gap:7px"><span style="font-size:20px">'+lc.icon+'</span><strong style="font-size:13px">'+lc.title+'</strong></div>'+lcBadge(lc.cat)+'</div><div style="font-size:11px;color:var(--t-777777);margin-bottom:.35rem;line-height:1.5">'+lc.klacht+'</div><div style="display:flex;gap:3px;flex-wrap:wrap">'+yrChips(lc.jaren)+'</div></div>').join('');
 }
 }
 function lcSetView(v){
@@ -2037,7 +2065,7 @@ function lcOpenCase(idx){
   const lc=LONGCASES[idx];
   document.getElementById('lc-mod-title').textContent=lc.icon+' '+lc.title;
   document.getElementById('lc-mod-sub').textContent=(CAT_LABELS_LC[lc.cat]||lc.cat)+' · '+[...new Set(lc.jaren)].join(', ');
-  document.getElementById('lc-mod-body').innerHTML='<div style="background:#f8f8f6;border-radius:8px;padding:.7rem;margin-bottom:.75rem;font-size:12px;color:#555;line-height:1.65"><strong style="color:#111">Aanmeldingsklacht:</strong> '+lc.klacht+'</div><div style="background:#f8f8f6;border-radius:8px;padding:.7rem;margin-bottom:.75rem;font-size:12px;color:#555;line-height:1.65"><strong style="color:#111">Typische casus:</strong> '+lc.casus+'</div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#aaa;margin-bottom:.35rem">Frequente bijvragen examinatoren</div><ul style="padding-left:1.1rem;margin-bottom:.8rem">'+lc.bijvragen.map(b=>'<li style="font-size:12px;line-height:1.75;color:#333;margin-bottom:2px">'+b+'</li>').join('')+'</ul><div style="background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:.6rem .8rem;font-size:11px;color:#92400e;line-height:1.65">💡 '+lc.tip+'</div>';
+  document.getElementById('lc-mod-body').innerHTML='<div style="background:var(--b-f8f8f6);border-radius:8px;padding:.7rem;margin-bottom:.75rem;font-size:12px;color:var(--t-555555);line-height:1.65"><strong style="color:var(--t-111111)">Aanmeldingsklacht:</strong> '+lc.klacht+'</div><div style="background:var(--b-f8f8f6);border-radius:8px;padding:.7rem;margin-bottom:.75rem;font-size:12px;color:var(--t-555555);line-height:1.65"><strong style="color:var(--t-111111)">Typische casus:</strong> '+lc.casus+'</div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--t-aaaaaa);margin-bottom:.35rem">Frequente bijvragen examinatoren</div><ul style="padding-left:1.1rem;margin-bottom:.8rem">'+lc.bijvragen.map(b=>'<li style="font-size:12px;line-height:1.75;color:var(--t-333333);margin-bottom:2px">'+b+'</li>').join('')+'</ul><div style="background:var(--b-fffbeb);border:1px solid var(--l-fde68a);border-radius:8px;padding:.6rem .8rem;font-size:11px;color:var(--t-92400e);line-height:1.65">💡 '+lc.tip+'</div>';
   document.getElementById('lc-ov').style.display='flex';
 }
 

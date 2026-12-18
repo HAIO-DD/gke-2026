@@ -143,33 +143,29 @@ body.dark .theme-toggle{background:#262a32;border-color:#3a3f48}
 body.dark .fillcorr{color:#f0a0a0}
 body.dark .fillcorr strong{color:#7fd6a6}
 </style>
+<style>html.dark{--tablijn:#33373f}</style>
+<script>/* licht/donker: één keuze voor alle pagina's */
+(function(){
+  var L='#f8f8f6',D='#15171c',root=document.documentElement;
+  function get(){try{var s=localStorage.getItem('gke_theme')||localStorage.getItem('huisartsenproef_theme')||localStorage.getItem('vkr_theme');if(s)return s==='dark'}catch(e){}
+    return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
+  function show(d){
+    root.classList.toggle('dark',d);root.style.background=d?D:L;
+    if(document.body)document.body.classList.toggle('dark',d);
+    document.querySelector('meta[name="theme-color"]').content=d?D:L;
+    var b=document.getElementById('themeToggle');if(b)b.textContent=d?'☀️':'🌙';
+  }
+  window.toggleTheme=function(){var d=!root.classList.contains('dark');try{localStorage.setItem('gke_theme',d?'dark':'light')}catch(e){}show(d)};
+  show(get());
+  document.addEventListener('DOMContentLoaded',function(){show(get())});
+  addEventListener('pageshow',function(e){if(e.persisted)show(get())});
+})()</script>
 </head>
 <body>
 <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Wissel licht/donker" aria-label="Wissel thema">🌙</button>
-<script>
-function applyInitialTheme(){
-  try{
-    var saved=localStorage.getItem('vkr_theme');
-    var sysDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
-    var dark = saved ? saved==='dark' : !!sysDark;
-    var b=document.body||document.getElementsByTagName('body')[0];
-    if(b){ b.classList.toggle('dark', dark); }
-    var t=document.getElementById('themeToggle');
-    if(t) t.textContent=dark?'☀️':'🌙';
-  }catch(e){}
-}
-applyInitialTheme();
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', applyInitialTheme);
-function toggleTheme(){
-  var dark=document.body.classList.toggle('dark');
-  try{localStorage.setItem('vkr_theme',dark?'dark':'light');}catch(e){}
-  var t=document.getElementById('themeToggle');
-  if(t)t.textContent=dark?'☀️':'🌙';
-}
-</script>
 <div id="app-content" style="display:block;min-height:100vh;background:#f8f8f6">
   <div style="padding:.8rem 1rem .5rem;max-width:720px;margin:0 auto"><a href="./" style="font-size:13px;color:#4caf82;text-decoration:none;font-weight:600">← Hoofdmenu</a></div>
-<div style="display:flex;border-bottom:2px solid #e2e8f0;max-width:720px;margin:0 auto"><button id="tab-jf" onclick="switchVkrTab('jf',this)" style="flex:1;padding:.5rem;border:none;border-bottom:2px solid #4caf82;font-size:13px;font-weight:600;color:#4caf82;background:none;cursor:pointer;margin-bottom:-2px">Juist/Fout</button><button id="tab-ecgt" onclick="switchVkrTab('ecgt',this)" style="flex:1;padding:.5rem;border:none;border-bottom:2px solid transparent;font-size:13px;font-weight:600;color:#94a3b8;background:none;cursor:pointer;margin-bottom:-2px">ECG Theorie</button><button id="tab-ecgf" onclick="switchVkrTab('ecgf',this)" style="flex:1;padding:.5rem;border:none;border-bottom:2px solid transparent;font-size:13px;font-weight:600;color:#94a3b8;background:none;cursor:pointer;margin-bottom:-2px">ECG Fotos</button></div><div class="wrap" id="jf-wrap">
+<div style="display:flex;border-bottom:2px solid var(--tablijn,#e2e8f0);max-width:720px;margin:0 auto"><button id="tab-jf" onclick="switchVkrTab('jf',this)" style="flex:1;padding:.5rem;border:none;border-bottom:2px solid #4caf82;font-size:13px;font-weight:600;color:#4caf82;background:none;cursor:pointer;margin-bottom:-2px">Juist/Fout</button><button id="tab-ecgt" onclick="switchVkrTab('ecgt',this)" style="flex:1;padding:.5rem;border:none;border-bottom:2px solid transparent;font-size:13px;font-weight:600;color:#94a3b8;background:none;cursor:pointer;margin-bottom:-2px">ECG Theorie</button><button id="tab-ecgf" onclick="switchVkrTab('ecgf',this)" style="flex:1;padding:.5rem;border:none;border-bottom:2px solid transparent;font-size:13px;font-weight:600;color:#94a3b8;background:none;cursor:pointer;margin-bottom:-2px">ECG Fotos</button></div><div class="wrap" id="jf-wrap">
 <h1>VKR Examen Oefenbank</h1>
 <p class="sub" id="sub">Juist/Fout · ECG Theorie · ECG Fotovragen · 2020–2026</p>
 <button class="vkri" id="vkrinfo-open" onclick="setInfo(true)" style="display:none" title="Info over het examenformat">ℹ️ info</button>

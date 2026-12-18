@@ -323,20 +323,25 @@
   @media (max-width: 640px){ .theme-toggle { top: 10px; right: 10px; width: 38px; height: 38px; font-size: 17px; } }
   .foottip { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--ink-soft); margin-top: 8px; }
 </style>
+<script>/* licht/donker: één keuze voor alle pagina's */
+(function(){
+  var L='#f4efe6',D='#1c1a16',root=document.documentElement;
+  function get(){try{var s=localStorage.getItem('gke_theme')||localStorage.getItem('huisartsenproef_theme')||localStorage.getItem('vkr_theme');if(s)return s==='dark'}catch(e){}
+    return !!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
+  function show(d){
+    root.classList.toggle('dark',d);root.style.background=d?D:L;
+    if(document.body)document.body.classList.toggle('dark',d);
+    document.querySelector('meta[name="theme-color"]').content=d?D:L;
+    var b=document.getElementById('themeToggle');if(b)b.textContent=d?'☀️':'🌙';
+  }
+  window.toggleTheme=function(){var d=!root.classList.contains('dark');try{localStorage.setItem('gke_theme',d?'dark':'light')}catch(e){}show(d)};
+  show(get());
+  document.addEventListener('DOMContentLoaded',function(){show(get())});
+  addEventListener('pageshow',function(e){if(e.persisted)show(get())});
+})()</script>
 </head>
 <body>
-<script>
-  /* apply saved theme before paint to avoid flash */
-  (function(){
-    try{
-      var t = localStorage.getItem('huisartsenproef_theme');
-      if(t === 'dark' || (t === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)){
-        document.documentElement.classList.add('dark');
-      }
-    }catch(e){}
-  })();
-</script>
-<button id="themeToggle" class="theme-toggle" aria-label="Wissel tussen licht en donker" title="Licht / donker">☾</button>
+<button id="themeToggle" onclick="toggleTheme()" class="theme-toggle" aria-label="Wissel tussen licht en donker" title="Licht / donker">☾</button>
 <div class="wrap">
   <a href="./" style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent-2);text-decoration:none;display:inline-block;margin-bottom:10px">← Hoofdmenu</a>
   <header class="masthead">
@@ -2041,19 +2046,6 @@ wireReset('resetEbm','Kritisch lezen',()=>{ store.ebm={}; queueSave(); renderEbm
   renderSitu();
   renderEbmTheory();
   renderEbmCases();
-  // theme toggle
-  (function(){
-    const btn=document.getElementById('themeToggle');
-    if(!btn) return;
-    const root=document.documentElement;
-    const setIcon=()=>{ btn.textContent = root.classList.contains('dark') ? '☀' : '☾'; };
-    setIcon();
-    btn.onclick=()=>{
-      const dark=root.classList.toggle('dark');
-      try{ localStorage.setItem('huisartsenproef_theme', dark?'dark':'light'); }catch(e){}
-      setIcon();
-    };
-  })();
 })();
 </script>
 </body>
