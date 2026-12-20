@@ -38,22 +38,17 @@ svg{display:block;width:190px;max-width:60%}
 </style></head><body><main>
 <style>
 label b{display:block;font-weight:600;margin-bottom:4px}
-.m{display:flex;align-items:center;background:#fff;border:3px solid var(--ink);border-radius:18px;padding-left:18px;font-size:34px;font-weight:600}
-.m input{flex:1;width:100%;height:68px;border:0;border-radius:15px;background:transparent;padding:0 12px;font-size:34px;font-weight:600}
-.m input:focus-visible{outline:0}.m:focus-within{outline:3px solid #b3200e;outline-offset:2px}
-.p{display:flex;gap:8px;margin-top:12px}.p button{flex:1;min-height:46px;border:2px solid var(--ink);border-radius:23px;background:transparent;font-weight:600}
+.vrij{margin:0 0 22px;max-width:46ch}.hv{display:block;font-weight:600;margin-bottom:8px}
+.p{display:flex;gap:8px;margin-bottom:22px}.p button{flex:1;min-height:54px;padding:0;font-size:19px;border:2px solid var(--ink);border-radius:23px;background:transparent;font-weight:600}
 .p button[aria-pressed=true]{background:var(--ink);color:#fff}
-#amt::placeholder{color:#8a6f60;opacity:1;font-weight:500}
-#e{min-height:26px;margin-top:6px;color:#8f1408;font-size:15px}
 #msg{width:100%;height:48px;border:2px solid var(--ink);border-radius:14px;background:#fff;padding:0 14px}
 </style>
 <section>
 <a href="./" style="display:inline-block;margin-bottom:14px;color:inherit;font-weight:600;text-decoration:none">← Hoofdmenu</a>
 <svg viewBox="0 0 420 330" aria-hidden="true"><g transform="translate(195 -34)"><g fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"><path d="M-62 118c-30-26 30-46 0-74M0 118c-30-26 30-46 0-74M62 118c-30-26 30-46 0-74"/><circle cx="128" cy="212" r="44" stroke-width="26"/></g><ellipse cy="342" rx="195" ry="18" fill="#e0a51c"/><ellipse cy="328" rx="185" ry="20" fill="#fff"/><path d="M-135 160H135C135 270 90 322 40 322H-40C-90 322-135 270-135 160Z" fill="#fff"/><path d="M62 160H135C135 270 90 322 62 320Z" fill="#f3dfc0"/><ellipse cy="160" rx="135" ry="26" fill="#fff"/><ellipse cy="162" rx="117" ry="18" fill="#5a2d1a"/></g></svg>
 <h1>Trakteer Ravi op een koffie</h1>
-<label><b>Hoeveel wil je geven?</b><span class="m">€<input id="amt" type="text" inputmode="decimal" placeholder="Kies zelf" maxlength="8" autocomplete="off" aria-describedby="e"></span></label>
-<div class="p" id="p"><button type="button" data-v="1">€ 1</button><button type="button" data-v="2">€ 2</button><button type="button" data-v="3">€ 3</button></div>
-<p id="e" role="status"></p>
+<p class="vrij">Geven is volledig vrijblijvend. De hele site is gratis toegankelijk voor iedereen, of je nu iets geeft of niet.</p>
+<div role="group" aria-labelledby="hv"><b id="hv" class="hv">Hoeveel wil je geven?</b><div class="p" id="p"><button type="button" data-v="1" aria-pressed="false">€ 1</button><button type="button" data-v="2" aria-pressed="false">€ 2</button><button type="button" data-v="3" aria-pressed="false">€ 3</button><button type="button" data-v="4" aria-pressed="false">€ 4</button><button type="button" data-v="5" aria-pressed="false">€ 5</button></div></div>
 <label><b>Berichtje</b><input id="msg" type="text" maxlength="100" value="Koffie" autocomplete="off"></label>
 </section>
 <style>
@@ -71,9 +66,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <script>{
 const N='Ravi Dobbelaere',I='BE47 0019 2081 1780',$=i=>document.getElementById(i);
 qrcode.stringToBytes=s=>[...s].map(c=>c.charCodeAt(0));
-const amount=()=>{const s=$('amt').value.replace(/[\s€]/g,'').replace(',','.');return/^\d+(\.\d{0,2})?$/.test(s)?+s:NaN};
-const draw=()=>{const a=amount(),ok=a>=.01&&a<=1000,f=ok?a.toFixed(2):'';
- $('e').textContent=ok||!$('amt').value.trim()?'':a>1000?'Het maximum is € 1000.':'Typ een bedrag, bijvoorbeeld 7,50.';
+let gekozen=0; // 1 tot en met 5 euro
+const draw=()=>{const a=gekozen,ok=[1,2,3,4,5].includes(a),f=ok?a.toFixed(2):'';
  $('t').textContent=ok?'€ '+f.replace('.',','):'\u00a0';
 
  for(const b of $('p').children)b.setAttribute('aria-pressed',+b.dataset.v===a);
@@ -82,7 +76,7 @@ const draw=()=>{const a=amount(),ok=a>=.01&&a<=1000,f=ok?a.toFixed(2):'';
  const q=qrcode(0,'M');q.addData(String.fromCharCode(...new TextEncoder().encode(t)),'Byte');q.make();
  const n=q.getModuleCount(),m=Math.floor(900/(n+8)),o=(900-m*n)>>1;x.fillStyle='#000';
  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(o+c*m,o+r*m,m,m)};
-$('amt').addEventListener('input',draw);$('msg').addEventListener('input',draw);
-$('p').onclick=e=>{const v=e.target.dataset.v;if(v){$('amt').value=v;$('amt').dispatchEvent(new Event('input',{bubbles:true}))}};
+$('msg').addEventListener('input',draw);
+$('p').onclick=e=>{const b=e.target.closest('button');if(b){gekozen=+b.dataset.v;draw()}};
 draw();document.fonts?.load('500 50px Fredoka').then(draw,()=>{})}</script>
 </body></html>
